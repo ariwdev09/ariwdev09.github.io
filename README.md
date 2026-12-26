@@ -8,6 +8,7 @@ HTML, CSS y JavaScript con Three.js. No hay nada que instalar.
 - `estilo.css`: colores y diseño.
 - `js/calle.js`: la calle en 3D. Los locales están en la lista del inicio.
 - `js/sitio.js`: menú, letrero y formulario. El orden de `PASOS` debe ser el de los locales.
+- Ejemplos y planes: secciones `#ejemplos` y `#planes` de `index.html`. Los precios son los de `finanzas/ventas/calculo.js`: si cambian, cámbialos en los dos.
 - `img/`: vitrinas de 1120 × 700, letreros y `portada.jpg`, la imagen al compartir el enlace.
 - `pruebas/revisar.py`: comprueba imágenes, orden de los locales y enlaces.
 

@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const PASOS = ['inicio', 'dorado', 'rooftop', 'oxone', 'sanmiguel', 'forever', 'tuyo'], VISTAS = ['servicio', 'quien-soy', 'contacto'];
+const letrero = $('#letrero'), negocio = $('#negocio');
+const PASOS = ['inicio', 'dorado', 'rooftop', 'oxone', 'sanmiguel', 'forever', 'tuyo'], VISTAS = ['ejemplos', 'planes', 'servicio', 'quien-soy', 'contacto'];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, cortina = $('.cortina');
 let calle = null, paso = 0, vista = null, ocupado = false;
 const espera = ms => new Promise(r => setTimeout(r, quieto ? 0 : ms));
@@ -15,8 +16,17 @@ function mostrar(id) {
   $$('.cuadra a').forEach((a, i) => a.toggleAttribute('aria-current', !esVista && i === paso));
   $('.antes').disabled = paso === 0; $('.despues').disabled = paso === PASOS.length - 1;
   calle?.activa(!esVista); calle?.ir(paso);
+  if (id === 'ejemplos' && !$('#visor').src) probar($('#rubros button'));
   document.title = (esVista ? $('#' + id + ' h2').textContent + ' · ' : '') + 'Ariel Baldeón · Páginas web para negocios';
 }
+// ejemplos: la página elegida se usa dentro del celular
+function probar(b) {
+  const n = negocio.value.trim(), url = b.dataset.url + (n && b.dataset.url.includes('modelo-') ? '?negocio=' + encodeURIComponent(n) : '');
+  $$('#rubros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const visor = $('#visor'), nuevo = document.createElement('iframe'); // iframe nuevo: no ensucia el botón Atrás
+  nuevo.id = 'visor'; nuevo.title = b.dataset.nombre; nuevo.src = url; visor.replaceWith(nuevo); $('#abrir').href = url;
+}
+$('#rubros').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; probar(b); if (innerWidth < 821) $('.celular').scrollIntoView({ block: 'start', behavior: quieto ? 'auto' : 'smooth' }); });
 async function navegar() {
   const id = location.hash.slice(1) || 'inicio';
   if (![...PASOS, ...VISTAS].includes(id)) return;
@@ -37,7 +47,6 @@ $('.calle').addEventListener('touchstart', e => { tx = e.target.matches('input')
 $('.calle').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { deslizo = Date.now(); ir(paso - Math.sign(dx)); } });
 
 // el letrero del visitante
-const letrero = $('#letrero'), negocio = $('#negocio');
 letrero.addEventListener('input', () => { calle?.nombre(letrero.value); negocio.value = letrero.value; });
 negocio.addEventListener('input', () => { letrero.value = negocio.value; calle?.nombre(negocio.value); });
 $('#tuyo form').addEventListener('submit', e => { e.preventDefault(); location.hash = 'contacto'; });
