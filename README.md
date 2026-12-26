@@ -1,13 +1,18 @@
 # Portafolio de Ariel Baldeón
 
-Página personal con mis proyectos: https://ariwdev09.github.io/
+Una calle de noche donde cada página que hice es un local encendido: https://ariwdev09.github.io/
 
-HTML y CSS, sin nada que instalar.
+HTML, CSS y JavaScript con Three.js. No hay nada que instalar.
 
-- `index.html`: textos y proyectos.
-- `estilo.css`: colores y letras (arriba, en `:root`).
-- `img/`: capturas de 1120 × 700 y `portada.jpg`, la imagen que sale al compartir el enlace.
-- `pruebas/revisar.py`: comprueba que no falten imágenes y que los enlaces abran.
+- `index.html`: textos.
+- `estilo.css`: colores y diseño.
+- `js/calle.js`: la calle en 3D. Los locales están en la lista del inicio.
+- `js/sitio.js`: menú, letrero y formulario. El orden de `PASOS` debe ser el de los locales.
+- `img/`: vitrinas de 1120 × 700, letreros y `portada.jpg`, la imagen al compartir el enlace.
+- `pruebas/revisar.py`: comprueba imágenes, orden de los locales y enlaces.
+
+Para mandarle a un negocio su letrero encendido:
+`https://ariwdev09.github.io/?negocio=Bodega%20Rosa`
 
 ```
 python -m http.server 5590

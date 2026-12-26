@@ -2,142 +2,143 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ariel Baldeón · Páginas web y robótica</title>
-<meta name="description" content="Hago páginas web para negocios y proyectos de robótica. Mira lo que construí, con enlaces para probarlo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ariel Baldeón · Páginas web para negocios</title>
+<meta name="description" content="Hago páginas web para negocios. Recorre la calle, entra a cada local y enciende el tuyo.">
+<meta name="theme-color" content="#0a1128">
 <link rel="canonical" href="https://ariwdev09.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:url" content="https://ariwdev09.github.io/">
-<meta property="og:title" content="Ariel Baldeón · Páginas web y robótica">
-<meta property="og:description" content="Páginas web para negocios y robots para personas. Mira y prueba mis proyectos.">
-<meta property="og:image" content="https://ariwdev09.github.io/img/portada.jpg">
+<meta property="og:title" content="Tu local cierra. Tu página no.">
+<meta property="og:description" content="Páginas web para negocios. Escribe el nombre del tuyo y míralo encenderse.">
+<meta property="og:image" content="https://ariwdev09.github.io/img/portada.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="icon" href="img/icono.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="estilo.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="js/sitio.js?v=2"></script>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="cortina" aria-hidden="true"><span>Ariel Baldeón<small>Páginas web</small></span></div>
 <header class="barra">
-  <a class="marca" href="#inicio">Ariel Baldeón <span class="qed" aria-hidden="true"></span></a>
-  <nav aria-label="Secciones">
-    <a href="#negocios">Negocios</a>
-    <a href="#robotica">Robótica</a>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a class="escribir" href="#contacto">Contacto</a>
-  </nav>
+  <a class="marca" href="#inicio">Ariel Baldeón</a>
+  <nav aria-label="Secciones"><a href="#servicio">Qué hago</a><a href="#quien-soy">Quién soy</a><a href="#contacto">Contacto</a></nav>
 </header>
-
-<main id="contenido">
-<section class="portada" id="inicio">
-  <div>
-    <h1>Hago páginas web para negocios y robots para personas.</h1>
-    <p class="entrada">Cada proyecto va como una demostración: el problema, lo que construí y un enlace para comprobarlo.</p>
-  </div>
-  <div class="muestras" aria-hidden="true">
-    <img src="img/oxone.webp" width="1120" height="700" alt="">
-    <img src="img/parabot.webp" width="1120" height="700" alt="">
-  </div>
-</section>
-
-<section id="negocios" aria-labelledby="t-negocios">
-  <h2 id="t-negocios">Para negocios</h2>
-
-  <article class="caso">
-    <a class="captura" href="https://forevergymoroya.com/"><img src="img/gym.webp" width="1120" height="700" alt="Página de Forever Gym y Forever Dance" fetchpriority="high"></a>
-    <div class="texto">
-      <h3>Forever Gym y Forever Dance</h3>
-      <p class="lugar">Gimnasio y danza · Yauli, La Oroya</p>
-      <dl>
-        <dt>Problema</dt><dd>El socio necesita saber qué le toca entrenar, aunque vaya a distinta hora cada día.</dd>
-        <dt>Solución</dt><dd>Página con horarios y planes, y una cuenta donde cada socio ve la rutina que arma su entrenador.</dd>
-      </dl>
-      <a class="ver" href="https://forevergymoroya.com/">Ver la página <span class="qed" aria-hidden="true"></span></a>
-    </div>
-  </article>
-
-  <article class="caso">
-    <a class="captura" href="https://ariwdev09.github.io/barberia-oxone-demo/"><img src="img/oxone.webp" width="1120" height="700" alt="Propuesta de página para Oxone Barbería, Salón y Spa" loading="lazy"></a>
-    <div class="texto">
-      <h3>Oxone Barbería, Salón &amp; Spa</h3>
-      <p class="lugar">Propuesta de diseño · Marcavalle, La Oroya</p>
-      <dl>
-        <dt>Problema</dt><dd>Si nadie contesta el teléfono, el cliente prueba en otro local. Y nadie nota quién dejó de venir.</dd>
-        <dt>Solución</dt><dd>Reserva con horas libres por área, tarjeta de visitas y un panel para el dueño con agenda y reporte.</dd>
-      </dl>
-      <a class="ver" href="https://ariwdev09.github.io/barberia-oxone-demo/">Probar una reserva <span class="qed" aria-hidden="true"></span></a>
-    </div>
-  </article>
-
-  <div class="par">
-    <article>
-      <a class="captura" href="https://ariwdev09.github.io/hotel-el-dorado-demo/"><img src="img/dorado.webp" width="1120" height="700" alt="Propuesta de página para el Hotel El Dorado" loading="lazy"></a>
-      <h3>Hotel El Dorado</h3>
-      <p class="lugar">Propuesta de diseño · La Oroya</p>
-      <p>Eliges fecha, noches y habitación, y la reserva sale lista por WhatsApp.</p>
-      <a class="ver" href="https://ariwdev09.github.io/hotel-el-dorado-demo/">Ver la propuesta <span class="qed" aria-hidden="true"></span></a>
+<main>
+  <section class="calle" aria-label="La calle: páginas que hice">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="sombra" aria-hidden="true"></div>
+    <article class="puesto" id="inicio">
+      <h1>Tu local cierra. Tu página no.</h1>
+      <p>Ahora, <span id="hora">10:00 p. m.</span>, alguien está buscando lo que vendes. Hago páginas web que lo atienden.</p>
+      <a class="boton" href="#dorado">Recorrer la calle</a>
     </article>
-    <article>
-      <a class="captura" href="https://ariwdev09.github.io/rooftop-164-demo/"><img src="img/rooftop.webp" width="1120" height="700" alt="Propuesta de página para Rooftop 164" loading="lazy"></a>
-      <h3>Rooftop 164</h3>
-      <p class="lugar">Propuesta de diseño · La Oroya</p>
-      <p>La carta completa de cocina y barra, con la noche como ambiente.</p>
-      <a class="ver" href="https://ariwdev09.github.io/rooftop-164-demo/">Ver la propuesta <span class="qed" aria-hidden="true"></span></a>
+    <article class="puesto" id="dorado">
+      <h2>Hotel El Dorado</h2>
+      <p class="lugar">Propuesta de diseño, La Oroya</p>
+      <img class="foto" src="img/dorado.webp" width="1120" height="700" alt="Página de Hotel El Dorado" loading="lazy">
+      <p>Eliges fecha, noches y habitación, y la reserva sale escrita por WhatsApp.</p>
+      <a class="boton entrar" href="https://ariwdev09.github.io/hotel-el-dorado-demo/">Entrar a la página</a>
     </article>
-    <article>
-      <a class="captura" href="https://ariwdev09.github.io/polleria-san-miguel-demo/"><img src="img/sanmiguel.webp" width="1120" height="700" alt="Propuesta de página para la Pollería San Miguel" loading="lazy"></a>
-      <h3>Pollería San Miguel</h3>
-      <p class="lugar">Propuesta de diseño · Marcavalle, La Oroya</p>
-      <p>Carta, locales y pedido por WhatsApp, con el fuego de la brasa de fondo.</p>
-      <a class="ver" href="https://ariwdev09.github.io/polleria-san-miguel-demo/">Ver la propuesta <span class="qed" aria-hidden="true"></span></a>
+    <article class="puesto" id="rooftop">
+      <h2>Rooftop 164</h2>
+      <p class="lugar">Propuesta de diseño, La Oroya</p>
+      <img class="foto" src="img/rooftop.webp" width="1120" height="700" alt="Página de Rooftop 164" loading="lazy">
+      <p>La carta completa de cocina y barra, bajo la luna del cuarto piso.</p>
+      <a class="boton entrar" href="https://ariwdev09.github.io/rooftop-164-demo/">Entrar a la página</a>
     </article>
-  </div>
-  <p class="nota">Las propuestas de diseño no son los sitios oficiales de esos negocios. Sus precios y opiniones son de ejemplo.</p>
-</section>
-
-<section id="robotica" class="franja" aria-labelledby="t-robotica">
-  <h2 id="t-robotica">Para personas</h2>
-  <article class="caso">
-    <a class="captura" href="https://ariwdev09.github.io/parabot-app/"><img src="img/parabot.webp" width="1120" height="700" alt="App de control de ParaBot" loading="lazy"></a>
-    <div class="texto">
-      <h3>ParaBot</h3>
-      <p class="lugar">En equipo · Finalista de Samsung Solve for Tomorrow 2026</p>
-      <dl>
-        <dt>Problema</dt><dd>Entrenar un deporte con discapacidad suele depender de que otra persona esté disponible.</dd>
-        <dt>Solución</dt><dd>Un prototipo con dos módulos: uno guía a un corredor ciego siguiendo una línea, y otro devuelve pelotas a una persona en silla de ruedas.</dd>
-      </dl>
-      <a class="ver" href="https://ariwdev09.github.io/parabot-app/">Abrir la app de control <span class="qed" aria-hidden="true"></span></a>
+    <article class="puesto" id="oxone">
+      <h2>Oxone Barbería, Salón &amp; Spa</h2>
+      <p class="lugar">Propuesta de diseño, Marcavalle</p>
+      <img class="foto" src="img/oxone.webp" width="1120" height="700" alt="Página de Oxone Barbería, Salón &amp; Spa" loading="lazy">
+      <p>Reserva con las horas que quedan libres. El dueño ve su agenda y quién dejó de venir.</p>
+      <a class="boton entrar" href="https://ariwdev09.github.io/barberia-oxone-demo/">Entrar a la página</a>
+    </article>
+    <article class="puesto" id="sanmiguel">
+      <h2>Pollería San Miguel</h2>
+      <p class="lugar">Propuesta de diseño, Marcavalle</p>
+      <img class="foto" src="img/sanmiguel.webp" width="1120" height="700" alt="Página de Pollería San Miguel" loading="lazy">
+      <p>La carta se antoja, el pedido se arma y llega al WhatsApp del local.</p>
+      <a class="boton entrar" href="https://ariwdev09.github.io/polleria-san-miguel-demo/">Entrar a la página</a>
+    </article>
+    <article class="puesto" id="forever">
+      <h2>Forever Gym y Forever Dance</h2>
+      <p class="lugar">Gimnasio y danza en Yauli</p>
+      <img class="foto" src="img/gym.webp" width="1120" height="700" alt="Página de Forever Gym y Forever Dance" loading="lazy">
+      <p>El socio entra a su cuenta y ve la rutina que su entrenador le armó para la semana.</p>
+      <a class="boton entrar" href="https://forevergymoroya.com/">Entrar a la página</a>
+    </article>
+    <article class="puesto" id="tuyo">
+      <h2>Este local puede ser el tuyo</h2>
+      <p>Escribe el nombre de tu negocio y mira cómo se enciende.</p>
+      <form autocomplete="off">
+        <label for="letrero">Nombre de tu negocio</label>
+        <input id="letrero" maxlength="26" placeholder="Bodega Doña Rosa" enterkeyhint="go">
+        <button class="boton">Quiero esta página</button>
+      </form>
+    </article>
+    <div class="cuadra">
+      <button class="antes" aria-label="Local anterior">←</button>
+      <nav aria-label="Locales"><a href="#inicio">Calle</a><a href="#dorado">El Dorado</a><a href="#rooftop">Rooftop</a><a href="#oxone">Oxone</a><a href="#sanmiguel">San Miguel</a><a href="#forever">Forever</a><a href="#tuyo">El tuyo</a></nav>
+      <button class="despues" aria-label="Local siguiente">→</button>
     </div>
-  </article>
-  <div class="menores">
-    <article><h3>Nadir</h3><p>Mi asistente de voz. Conoce mi agenda y mis notas, me escucha y me responde hablando. Hecho en Python y JavaScript.</p></article>
-    <article><h3>Cuentas de casa</h3><p>Una app para que mi familia anote gastos, ingresos y compras. Funciona sin internet, en celular y laptop.</p></article>
-  </div>
-</section>
+  </section>
 
-<section id="sobre-mi" class="sobre" aria-labelledby="t-sobre">
-  <h2 id="t-sobre">Sobre mí</h2>
-  <div>
-    <p>Soy Ariel, de La Oroya. Me gusta la matemática porque obliga a demostrar lo que uno afirma, y trato de programar igual.</p>
-    <p>Trabajo con Python, C++, JavaScript y Arduino. Uso Claude para construir más rápido; las decisiones, las pruebas y la responsabilidad son mías.</p>
-    <ul>
-      <li>2.º puesto nacional en la ONEM, la olimpiada escolar de matemática</li>
-      <li>Finalista de Samsung Solve for Tomorrow 2026, en equipo</li>
-    </ul>
-  </div>
-</section>
+  <section class="vista" id="servicio">
+    <h2 tabindex="-1">Lo que te preguntan veinte veces al día, respondido</h2>
+    <p class="guia">Una página útil contesta por ti cuando estás ocupado, durmiendo o de viaje.</p>
+    <dl class="chat">
+      <dt>¿Tienen hora para mañana?</dt><dd>Reservas que muestran solo las horas libres.</dd>
+      <dt>¿Cuánto está?</dt><dd>Tu carta o lista de precios, siempre a la mano.</dd>
+      <dt>¿Dónde queda? ¿Siguen atendiendo?</dt><dd>Mapa y horario, con aviso de abierto o cerrado.</dd>
+      <dt>¿Me lo separas?</dt><dd>El pedido llega a tu WhatsApp ya escrito.</dd>
+      <dt class="tuya">¿Y quién dejó de venir?</dt><dd>Esa la preguntas tú. Un panel te lo muestra, si tu negocio lo necesita.</dd>
+    </dl>
+    <h3>Así trabajamos</h3>
+    <ol class="pasos">
+      <li><strong>Me cuentas.</strong> Qué vendes, a quién y qué te preguntan siempre.</li>
+      <li><strong>Lo ves en tu celular.</strong> Te muestro una propuesta con tu nombre y la ajustamos.</li>
+      <li><strong>Se enciende.</strong> La publicamos con el dominio y las cuentas a tu nombre.</li>
+    </ol>
+  </section>
 
-<section id="contacto" class="contacto" aria-labelledby="t-contacto">
-  <h2 id="t-contacto">¿Tu negocio necesita una página?</h2>
-  <p>Cuéntame qué vendes y qué te preguntan siempre tus clientes. Con eso te muestro una primera idea.</p>
-  <a class="correo" href="mailto:arimibm09@gmail.com?subject=Quiero%20una%20p%C3%A1gina%20web">arimibm09@gmail.com</a>
-</section>
+  <section class="vista" id="quien-soy">
+    <h2 tabindex="-1">Soy Ariel. Crecí entre los cerros de La Oroya</h2>
+    <div class="dos">
+      <div>
+        <p class="guia">Hago páginas para negocios como los de mi ciudad: locales con clientes de años que en internet casi no existen.</p>
+        <p>Antes de diseñar busco qué hace distinto a cada local. Por eso la barbería se enciende con su techo de luces, el hotel brilla como el oro y la pollería huele a leña. Ninguna sale de una plantilla.</p>
+        <p>Trabajo con Claude, una inteligencia artificial, para construir más rápido. Lo que se decide, se prueba y se entrega es responsabilidad mía.</p>
+      </div>
+      <div class="ademas">
+        <h3>También hice esto</h3>
+        <p><strong>ParaBot.</strong> Con mi equipo, un robot para deporte adaptado: guía a corredores ciegos y devuelve pelotas a personas en silla de ruedas. Fuimos finalistas de Samsung Solve for Tomorrow 2026.</p>
+        <p><strong>Matemática.</strong> Segundo puesto nacional en la ONEM, la olimpiada escolar.</p>
+        <p><strong>Nadir.</strong> Mi asistente de voz, que conoce mi agenda y me responde hablando.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vista" id="contacto">
+    <h2 tabindex="-1">Cuéntame de tu negocio</h2>
+    <p class="guia">Con dos datos ya puedo imaginar tu página.</p>
+    <form>
+      <label for="negocio">Nombre de tu negocio</label>
+      <input id="negocio" maxlength="26" required>
+      <label for="vende">Qué vendes y qué te preguntan siempre</label>
+      <textarea id="vende" rows="4" required></textarea>
+      <button class="boton">Preparar el correo</button>
+      <p class="pie">Se abre tu correo con el mensaje listo para enviar a arimibm09@gmail.com. Esta página no guarda tus datos.</p>
+    </form>
+  </section>
 </main>
-<footer><span>Ariel Baldeón</span><a href="https://github.com/ariwdev09">GitHub</a></footer>
+<footer><p>Las propuestas de diseño no son los sitios oficiales de esos negocios. Sus precios y opiniones son de ejemplo.</p><a href="https://github.com/ariwdev09">Ver mi código en GitHub</a></footer>
 </body>
 </html>
