@@ -1,8 +1,10 @@
-"""Revisa cada página en celular y computadora: errores, desborde, enlaces y juego. Uso: python pruebas/revisar.py [carpeta de capturas]. Lanza cuatro partes a la vez: ver páginas y tocar botones, en celular y computadora"""
+"""Revisa cada página en celular y computadora: errores, desborde, enlaces y juego. Uso: python pruebas/revisar.py [carpeta de capturas]. Son cuatro partes, de dos en dos: ver páginas y tocar botones, en celular y computadora"""
 import functools, http.server, json, re, subprocess, sys, threading, urllib.request, pathlib
 from playwright.sync_api import sync_playwright
 RAIZ = pathlib.Path(__file__).parent.parent; SAL = next((pathlib.Path(a) for a in sys.argv[1:] if not a.startswith('--')), None); SOLO = next((a[2:] for a in sys.argv if a.startswith('--')), '')
-if not SOLO: q = [subprocess.Popen([sys.executable, __file__, *sys.argv[1:], '--' + t]) for t in ('pc-ver', 'cel-ver', 'pc-tocar', 'cel-tocar')]; sys.exit(max([x.wait() for x in q]))
+if not SOLO:   # de dos en dos: con cuatro navegadores a la vez la memoria no alcanza y las páginas no cargan
+    from concurrent.futures import ThreadPoolExecutor
+    sys.exit(max(ThreadPoolExecutor(2).map(lambda t: subprocess.call([sys.executable, __file__, *sys.argv[1:], '--' + t]), ('pc-ver', 'cel-tocar', 'pc-tocar', 'cel-ver'))))
 SOLO, PARTE = SOLO.split('-')
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
