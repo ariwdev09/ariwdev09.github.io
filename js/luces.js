@@ -59,7 +59,7 @@ if (cab) { const M = motor(cab); if (M) { let ini = 0, giro = 0; const zona = ca
 // Lo que me gusta: un solo grupo de luces que cambia de figura al elegir un tema
 const gus = document.querySelector('.gustos');
 if (gus) { const c = gus.querySelector('canvas'), M = motor(c), bs = [...gus.querySelectorAll('button')], ts = [...gus.querySelectorAll('.dicho')]; let de = 0, a = 0, ini = -9, giro = 0, tocado = false, reloj = 0;
-  const elige = i => { if (i === a && ts[i].classList.contains('ve')) return; de = a; a = i; ini = performance.now() / 1000; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ts.forEach((t, k) => t.classList.toggle('ve', k === i)); otra(); };
+  const elige = i => { if (i === a && bs[i].getAttribute('aria-pressed') === 'true') return; de = a; a = i; ini = performance.now() / 1000; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ts.forEach((t, k) => t.classList.toggle('ve', k === i)); otra(); };
   let otra = () => {}; gus.classList.add('vivo');
   if (M) { otra = corre(c, t => { if (!M.figs[a]) return; const m = QUIETO ? 1 : lim((t - ini) / 1.5), g = M.P[0] < 9000 ? M.P[0] / M.w * .9 : 0; giro += ((QUIETO ? 0 : Math.sin(t * .6) * .4) + g - giro) * .05; const l = [0, 0, Math.min(M.w, M.h) * .43, giro]; M.pinta(M.figs[de] ? de : a, a, m, l, l, QUIETO ? 1 : t); }); dedo(M, c); new ResizeObserver(() => { M.mide(); otra(); }).observe(c); bs.forEach((b, i) => trae(b.dataset.fig).then(f => { M.pon(i, f); otra(); }).catch(() => {})); } else c.hidden = true;
   bs.forEach((b, i) => b.addEventListener('click', () => { tocado = true; elige(i); })); elige(0);

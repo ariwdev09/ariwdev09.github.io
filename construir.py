@@ -12,12 +12,12 @@ ANDINA = 'https://andina.pe/agencia/noticia-conoce-a-los-cinco-equipos-escolares
 DREJ = 'https://www.gob.pe/institucion/regionjunin-dre/noticias/870378-15-estudiantes-de-junin-clasifican-a-la-xix-olimpiada-nacional-escolar-de-matematica-onem-2023'
 CONEMATE = 'https://grupo-mate.com/i-conemate-2-junin-2s/'
 FOTO = URL + 'img/ariel-miguel-aldo-baldeon-macassi.webp'
-MENU = [('logros', 'Logros'), ('proyectos', 'Proyectos'), ('estudios', 'Estudios'), ('ideas', 'Ideas'), ('contacto', 'Contacto')]
+MENU = [('logros', 'Logros'), ('proyectos', 'Proyectos'), ('estudios', 'Estudios'), ('#pasatiempos', 'Pasatiempos'), ('ideas', 'Ideas'), ('contacto', 'Contacto')]
 
 def a(url, texto): return f'<a href="{url}">{texto}</a>'
 def hechos(filas): return '<ul class="hechos">' + ''.join(f'<li><b>{b}</b><div>{t}</div></li>' for b, t in filas) + '</ul>'
 def cabeza(t, p, fig): return f'<section class="cabeza"><canvas data-fig="{fig}" aria-hidden="true"></canvas><div><h1>{t}</h1><p>{p}</p></div></section>'
-def img(n, alt, w, h, extra=''): return f'<img src="/img/proyectos/{n}.webp?v=8" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"{extra}>'
+def img(n, alt, w, h, extra=''): return f'<img src="/img/proyectos/{n}.webp?v=9" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"{extra}>'
 def logo(n, alt, w, h, clase=''): return f'<span class="logo {clase}"><img src="/img/logos/{n}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></span>'
 ONEM = logo('onem.svg', 'Logo de la ONEM', 160, 160); SAMS = logo('samsung.webp', 'Logo de Samsung', 700, 107); MATE = logo('grupomate.webp', 'Logo de Grupo Mate', 170, 162); COAR = logo('coar.webp', 'Escudo de la red COAR', 360, 360, 'redondo')
 def fichas(filas, clase=''): return f'<ul class="fichas {clase}">' + ''.join(f'<li>{l}<div><h3>{t}</h3>{x}</div></li>' for l, t, x in filas) + '</ul>'
@@ -33,15 +33,20 @@ BANCO = toca('experimento', 'Mesa con laptop, multímetro, osciloscopio, fuente,
 SITIOS = [('ninakuru', 'Ninakuru', 'Mi taller', NINAKURU), ('forever', 'Forever Gym', 'Gimnasio en La Oroya, en línea', 'https://forevergymoroya.com'), ('rooftop', 'Rooftop 164', 'Propuesta para un restaurante', 'https://ariwdev09.github.io/rooftop-164-demo/'),
  ('hotel', 'Modelo de hotel', 'Muestra con marca inventada', 'https://ariwdev09.github.io/modelo-hotel-demo/'), ('sanmiguel', 'Pollería San Miguel', 'Propuesta con carta y pedidos', 'https://ariwdev09.github.io/polleria-san-miguel-demo/'), ('oxone', 'Oxone', 'Propuesta para una barbería', 'https://ariwdev09.github.io/barberia-oxone-demo/')]
 EDIFICIO = '<ul class="fachada">' + ''.join(f'<li><a href="{u}"><span class="ventana">{img(n, "Portada de la página de " + t, 1100, 688)}</span><b>{t}</b><small>{d}</small></a></li>' for n, t, d, u in SITIOS) + '</ul>'
+ESCRITOS = [('monografia-fisica-frenado-regenerativo', 'fisica', 'Energía recuperada al frenar un motor', 'Construí el circuito, medí treinta frenados y busqué la ecuación que los describe.', 'Monografía de Física', 44),
+ ('matematica-circuito-rlc-laplace', 'matematica', 'La corriente en un circuito RLC', 'La resolví a mano con la transformada de Laplace y separé lo que se apaga de lo que permanece.', 'Matemática', 18),
+ ('sociedad-digital-agentes-de-codigo', 'digital', 'Los agentes de código en Amazon', '¿Cuánto ha cambiado la inteligencia artificial el trabajo de quien programa?', 'Sociedad Digital', 26),
+ ('teoria-del-conocimiento-fracaso', 'tdc', '¿Hace falta fracasar para conocer?', 'Un ensayo que va de Popper y la física a Picasso y los huacos retrato moche.', 'Teoría del Conocimiento', 9),
+ ('historia-stalingrado', 'historia', 'El cerco de Stalingrado', '¿Fueron las operaciones soviéticas lo que decidió la suerte del Sexto Ejército alemán?', 'Historia', 10)]
 def pieza(clase, n, w, h, alt, t, x, u): e, f = (f'a href="{u}"', 'a') if u else ('div', 'div'); return f'<li class="{clase}"><{e}><span class="foto-p">{img(n, alt, w, h)}</span><b>{t}</b><span>{x}</span></{f}></li>'
 
-PDF = '/ariel-baldeon-proyectos.pdf'
+TRABAJOS = '/estudios/#trabajos'
 GUSTOS = [('baila', 'Bailar', 'Me gusta bailar.', 'También organizar: juntar a la gente, repartir las tareas y que la cosa salga.'),
  ('libro', 'Leer', 'Filosofía y poesía.', 'Vallejo, Benedetti y Juan Gonzalo Rose. En mi estante están también Platón, Séneca y Marco Aurelio.'),
  ('pesa', 'Entrenar', 'Voy al gimnasio.', f'Y a uno de La Oroya, {a("https://forevergymoroya.com", "Forever Gym")}, le hice su página.'),
  ('nota', 'Escuchar', 'Milo J, casi siempre.', 'Me gusta cuando una letra se sostiene sola, como un poema.'),
  ('charla', 'Discutir', 'Con alguien que no piense como yo.', 'Si me das un buen argumento, cambio de idea.')]
-FUERA = '<section class="noche gustos"><canvas aria-hidden="true"></canvas><div><h2>Cuando cierro la laptop</h2><div class="temas" role="group" aria-label="Lo que me gusta">' + ''.join(f'<button type="button" data-fig="{f}">{t}</button>' for f, t, _, _ in GUSTOS) + '</div><div class="dichos">' + ''.join(f'<div class="dicho"><h3>{b}</h3><p>{x}</p></div>' for _, _, b, x in GUSTOS) + '</div></div></section>'
+FUERA = '<section class="noche gustos" id="pasatiempos"><canvas aria-hidden="true"></canvas><div><h2>Mis pasatiempos</h2><p class="guia">Toca uno y mira en qué se convierten las luces.</p><ul class="temas">' + ''.join(f'<li class="dicho"><button type="button" data-fig="{f}">{t}</button><p><b>{b}</b> {x}</p></li>' for f, t, b, x in GUSTOS) + '</ul></div></section>'
 
 INICIO = f'''<section class="viaje"><div class="tarima"><canvas id="cerros" aria-hidden="true"></canvas><canvas id="luces" aria-hidden="true"></canvas>
 <div class="paso ve"><h1><span>Ariel Miguel Aldo </span><span>Baldeón Macassi</span></h1><p>Nací en La Oroya, a 3.700 metros. Hago robots, resuelvo problemas de matemática y construyo con inteligencia artificial.</p><p class="baja">Baja y mira lo que hacen estas luces</p></div>
@@ -54,7 +59,8 @@ INICIO = f'''<section class="viaje"><div class="tarima"><canvas id="cerros" aria
 <p>Soy {NOMBRE}, estudiante peruano nacido en La Oroya, Junín. Casi todos me dicen Ariel Baldeón.</p>
 <p>Empecé por la matemática y en el COAR Lima llegué a la robótica. Ahí cursé el Programa del Diploma del Bachillerato Internacional.</p>
 <p>Ahora programo en Python, C++ y JavaScript, y quiero especializarme en inteligencia artificial. Me interesa la que ayuda a una persona a pensar mejor en lugar de pensar por ella.</p>
-<p class="enlaces">{a(LINKEDIN, 'LinkedIn')}{a(GITHUB, 'GitHub')}{a('/estudios/', 'Mis estudios')}{a(PDF, 'Mis proyectos en PDF')}</p></div></section>
+<p class="enlaces">{a(LINKEDIN, 'LinkedIn')}{a(GITHUB, 'GitHub')}{a('/estudios/', 'Mis estudios')}{a(TRABAJOS, 'Mis trabajos en PDF')}</p></div></section>
+{FUERA}
 <section class="noche"><div class="intro"><h2>Este es ParaBot</h2><p>Lo armamos pieza por pieza en el taller del COAR Lima.</p></div>{ROBOT}</section>
 <section class="noche edificio" id="paginas"><div class="intro"><h2>Cada ventana es una página que hice</h2><p>Entra a cualquiera: todas funcionan.</p></div>{EDIFICIO}</section>
 <section><div class="intro"><h2>Más cosas que construyo</h2></div><ul class="piezas">
@@ -67,7 +73,6 @@ INICIO = f'''<section class="viaje"><div class="tarima"><canvas id="cerros" aria
  (SAMS, 'Finalista nacional', '<p>Solve for Tomorrow 2026, con ParaBot y mi equipo.</p>'),
  (MATE, 'Medalla de plata regional', '<p>CONEMATE 2023, sede Junín.</p>'),
  (COAR, 'Egresado del COAR Lima', '<p>2024 a 2026, con el Bachillerato Internacional.</p>')], 'dobles')}<p class="enlaces">{a('/logros/', 'Ver los resultados y sus fuentes')}</p></section>
-{FUERA}
 <section><div class="intro"><h2>En qué ando ahora</h2></div>{hechos([
  ('Matemática discreta', '<p>La base de la computación: lógica, conjuntos, grafos y demostraciones.</p>'),
  ('Redes neuronales desde cero', '<p>Quiero escribirlas yo, sin librerías, para saber qué pasa adentro.</p>'),
@@ -81,9 +86,10 @@ LOGROS = cabeza('Logros', 'Cada resultado con su fuente. Si un logro todavía no
 (SAMS, 'Finalista de Solve for Tomorrow 2026', f'<p>ParaBot fue uno de los cinco proyectos finalistas del Perú. Lo hicimos en equipo, en el COAR Lima.</p><p>{a(SAMSUNG, "Anuncio de Samsung Perú")}<br>{a(ANDINA, "Nota de la agencia Andina")}<br>{a("https://www.solvefortomorrowperu.com/", "Proyectos finalistas en la web del concurso")}</p>'),
 (MATE, 'Medalla de plata regional en el CONEMATE 2023', f'<p>Segundo puesto de la sede Junín en segundo de secundaria, y clasificado a la etapa nacional.</p><p>{a(CONEMATE, "Resultados de la sede Junín")}</p>'),
 (MATE, 'Semifinales del Campeonato de Juegos Matemáticos y Lógicos, 2024 y 2025', '<p>Participé en la edición 38 por Junín y en la 39 por Lima Metropolitana.</p><p>' + a('https://grupo-mate.com/38-campeonato-2-sede5-c2/', 'Lista de la edición 38') + '<br>' + a('https://grupo-mate.com/39-campeonato-2-sede8-c2/', 'Lista de la edición 39') + '</p>')])}</section>
+<section class="noche"><div class="intro"><h2>La final de Samsung</h2><p>Presentamos ParaBot en el escenario y volvimos con medalla. Aquí llevo la tablet con la que se maneja el robot.</p></div><div class="par-fotos"><img src="/img/samsung-escenario.webp" width="1090" height="960" loading="lazy" alt="Ariel Baldeón Macassi en el escenario de Solve for Tomorrow, con una tablet, junto a ParaBot y su equipo"><img src="/img/samsung-medallas.webp" width="1300" height="1065" loading="lazy" alt="Ariel Baldeón Macassi con su medalla en la premiación de Samsung Solve for Tomorrow 2026"></div><p class="pie">Difuminé a las demás personas para cuidar su privacidad.</p></section>
+<section class="dos blanco ancho-foto"><div><h2>Ante la presidenta</h2><p>En 2026 presentamos nuestro trabajo de robótica ante la presidenta de la República, el ministro de Educación y la viceministra. Salió dos veces en televisión.</p></div><figure><img src="/img/presentacion-robotica.webp" width="1400" height="640" loading="lazy" alt="Ariel Baldeón Macassi con guardapolvo, segundo desde la derecha, en la presentación de robótica con ParaBot sobre la mesa"><figcaption>Soy el segundo desde la derecha. Foto: Ministerio de Educación, con los demás rostros difuminados.</figcaption></figure></section>
 <section class="noche dos inversa"><div><h2>La final de la UNI</h2><p>En 2026 llegué a la gran final de la UNI-Olimpiada Matemática, por los 150 años de la Universidad Nacional de Ingeniería.</p><p>Quedé en el segundo puesto de Lima Metropolitana. Todavía no hay un enlace público con los resultados.</p></div><img class="foto" src="/img/ariel-baldeon-final-uni.webp" width="794" height="735" loading="lazy" alt="Ariel Baldeón Macassi junto al cartel de la gran final de la UNI-Olimpiada Matemática"></section>
 <section><h2>Aún sin enlace público</h2>{hechos([
-('Presentación ante autoridades<br>2026', '<p>Presentamos nuestro trabajo de robótica ante la presidenta de la República, el ministro de Educación y la viceministra. Salió dos veces en televisión.</p>'),
 ('Canguro Matemático', '<p>Participaciones destacadas.</p>'),
 ('Club de Matemática del COAR Lima', '<p>Fui delegado del club y di mentoría en el COAR Math Project.</p>')])}</section>
 <section class="verde dos"><div><h2>Te dejo un problema</h2><p>Cada ventana que tocas cambia también a sus vecinas de arriba, abajo y los costados. Enciende las nueve.</p><p>Siempre se puede en cuatro toques o menos. Lo que me gusta de la matemática es eso: saber que la salida existe antes de encontrarla.</p></div>
@@ -95,12 +101,19 @@ PROYECTOS = cabeza('Proyectos', 'Robots, programas y experimentos. Los que hice 
 <h3>Lanzador adaptativo</h3><p>Recoge la pelota, la eleva, apunta y la lanza a una persona en silla de ruedas.</p>
 <p>El reconocimiento del corredor con cámara sigue pendiente.</p></div>
 <figure class="escena"><canvas id="pista" aria-hidden="true"></canvas><figcaption>El robot sigue la línea y el corredor sigue al robot. Mueve el dedo o el cursor para doblar la pista.</figcaption></figure></section>
+<section class="noche foto-sola"><img src="/img/samsung-escenario.webp" width="1090" height="960" loading="lazy" alt="Ariel Baldeón Macassi y su equipo presentan ParaBot en la final de Samsung"><div><h3>En la final nacional</h3><p>Lo presentamos en el escenario de Samsung. Soy quien lleva la tablet.</p><p class="enlaces">{a('/logros/', 'Ver más fotos')}</p></div></section>
 <section class="dos inversa"><div class="equipo">{img('parabot-app', 'App de ParaBot en la computadora, con dos joysticks', 1100, 688, ' class="pc"')}{img('cel-parabot', 'La misma app en el celular', 420, 909, ' class="cel"')}</div>
 <div><h3>La app que lo maneja</h3><p>Controla el robot por Bluetooth desde el navegador, con joysticks, medición de recorridos y un botón de paro. Puedes abrirla aunque no tengas el robot.</p><p class="enlaces">{a('https://ariwdev09.github.io/parabot-app/', 'Abrir la app')}{a('https://github.com/ariwdev09/parabot-app', 'Ver el código')}</p></div></section>
-<section class="dos noche" id="nadir"><div><h2>Nadir</h2>
-<p>Mi asistente de voz. Lee mi agenda, planifica el día, me hace repasar lo que estudio y me lee libros en voz alta. Funciona en la laptop, la tablet y el celular.</p>
-<p>Lo construí en Python y JavaScript, con Claude como cerebro. Tiene una regla: no envía, gasta ni guarda nada sin avisarme.</p>{img('nadir', 'Pantalla de Nadir: anillos de luz con sus partes, cerebro, oído, voz, agenda, correo y micrófono', 750, 675, ' class="orbe"')}</div>
-<div><canvas id="onda" aria-hidden="true"></canvas><p id="dice" aria-live="polite">Te escucho.</p><div id="dile"><button type="button" data-r="agenda">¿Qué me toca hoy?</button><button type="button" data-r="animo">No tengo ganas</button><button type="button" data-r="dormir">Un rato más</button></div><p>Respuestas de ejemplo.</p></div></section>
+<section class="noche" id="nadir"><div class="intro"><h2>Habla con Nadir</h2><p>Es mi asistente de voz y lo uso todos los días. Quiero que se parezca a una persona que te conoce y te exige: que te haga pensar antes de darte la respuesta.</p></div>
+<div class="nadir"><div class="esfera"><canvas id="orbe" aria-hidden="true"></canvas><p id="estado">Te escucho</p></div>
+<div class="hablar"><div id="charla" aria-live="polite"><p class="de-nadir">Hola. ¿Cuál es el plan del día?</p></div><div id="opciones"></div><button type="button" id="voz" aria-pressed="false">Que hable en voz alta</button></div>
+<div class="agenda"><h3>El día, según Nadir</h3><ol id="dia"></ol></div></div><p class="pie">Es una demostración con respuestas y horarios de ejemplo. El Nadir real corre en mi computadora, con mi agenda.</p></section>
+<section class="dos"><div><h2>Qué busco con Nadir</h2><p>La mayoría de asistentes te da la respuesta y ahí termina. Yo quiero probar que uno puede dejarte más capaz de lo que estabas.</p>{img('nadir', 'Pantalla real de Nadir: anillos de luz con sus partes, cerebro, oído, voz, agenda, correo y micrófono', 750, 675, ' class="orbe"')}</div><div>{hechos([
+('Que pregunte primero', '<p>Cuando repaso, me toma la lección y me da pistas. La respuesta llega al final.</p>'),
+('Que ordene por metas', '<p>Lee mi agenda y pone primero lo que más me acerca a lo que quiero.</p>'),
+('Que pida permiso', '<p>Antes de cambiar algo me muestra cómo está y cómo quedaría. Sin mi sí, no lo toca.</p>'),
+('Que también me frene', '<p>Me lee libros, me recuerda dormir y me dice las cosas aunque no me gusten.</p>'),
+('Cómo está hecho', '<p>Python y JavaScript, con Claude como cerebro. Funciona en la laptop, la tablet y el celular.</p>')])}</div></section>
 <section class="noche edificio" id="paginas"><div class="intro"><h2>Páginas web</h2><p>Las hago en {a(NINAKURU, 'Ninakuru')}, mi taller. Entra a cualquiera: todas funcionan.</p></div>{EDIFICIO}</section>
 <section id="mas"><div class="intro"><h2>Más proyectos</h2></div><ul class="piezas">
 {pieza('ancha', 'trascendencia', 1100, 528, 'Prototipo de Trascendencia con mapa y turnos', 'Trascendencia', 'Una plataforma para que las familias encuentren cuidadores de adultos mayores. Está en etapa de investigación, con un prototipo que usa datos de prueba.', '')}
@@ -108,10 +121,10 @@ PROYECTOS = cabeza('Proyectos', 'Robots, programas y experimentos. Los que hice 
 {pieza('', 'casa', 1000, 493, 'Pantalla de Cuentas de casa con un edificio dibujado', 'Cuentas de casa', 'Gastos familiares sin internet. Las ventanas se encienden con los ingresos.', 'https://github.com/ariwdev09/cuentas-casa')}
 {pieza('ancha', 'experimento', 1400, 788, 'Experimento de frenado regenerativo sobre una mesa', 'Frenado regenerativo', 'Un experimento con Arduino para medir cuánta energía se recupera al frenar un motor.', '/estudios/#experimento')}</ul>
 <p class="suelto"><b>Enerpazo.</b> Una baldosa que produce electricidad cuando alguien la pisa, con sensores piezoeléctricos. La idea es aprovechar el paso de la gente en lugares concurridos.</p></section>
-<section class="verde"><h2>Cómo construyo</h2><p>Programo con ayuda de inteligencia artificial, sobre todo de Claude. Yo decido qué se hace, lo pruebo y respondo por el resultado. También quiero saber hacerlo sin ella, para entender lo que firmo.</p><p class="enlaces"><a class="boton" href="{PDF}">Mis proyectos en PDF</a></p></section>'''
+<section class="verde"><h2>Cómo construyo</h2><p>Programo con ayuda de inteligencia artificial, sobre todo de Claude. Yo decido qué se hace, lo pruebo y respondo por el resultado. También quiero saber hacerlo sin ella, para entender lo que firmo.</p><p class="enlaces"><a class="boton" href="{TRABAJOS}">Leer mis trabajos en PDF</a></p></section>'''
 
 ESTUDIOS = cabeza('Estudios', 'Dónde estudié, qué investigué y con qué trabajo.', 'onda') + f'''
-<section class="noche" id="experimento"><div class="intro"><h2>¿Cuánta energía devuelve un motor al frenar?</h2><p>Mi monografía de Física. Armé este experimento con Arduino para ver cómo cambia la energía recuperada según el ciclo de trabajo de la señal PWM.</p></div>{BANCO}</section>
+<section class="noche" id="experimento"><div class="intro"><h2>¿Cuánta energía devuelve un motor al frenar?</h2><p>Mi monografía de Física. Armé este experimento con Arduino para ver cómo cambia la energía recuperada según el ciclo de trabajo de la señal PWM.</p><p class="enlaces">{a('/trabajos/monografia-fisica-frenado-regenerativo.pdf', 'Leer la monografía completa')}</p></div>{BANCO}</section>
 <section class="noche dos medida"><div><h2>Lo que medí</h2><p>Probé seis niveles, cinco veces cada uno. A más ciclo de trabajo, más energía vuelve, pero cada vez aumenta menos.</p>
 <p id="lectura" aria-live="polite">Con 40 % del pulso encendido, el capacitor guarda 3,3 mJ.</p><input type="range" id="mando" min="5" max="100" value="40" aria-label="Ciclo de trabajo de la señal PWM, en porcentaje"></div>
 <figure class="escena"><canvas id="medida" role="img" aria-label="Gráfico de la energía recuperada según el ciclo de trabajo: sube de 0,9 milijulios al 10,7 por ciento a 5,1 milijulios al 100 por ciento"></canvas><figcaption>Energía recuperada, en milijulios, según el ciclo de trabajo. Los círculos son mis mediciones y la línea es el modelo que ajusté (R² de 0,996).</figcaption></figure></section>
@@ -125,11 +138,7 @@ ESTUDIOS = cabeza('Estudios', 'Dónde estudié, qué investigué y con qué trab
 ('José Gálvez Barrenechea', '<p>El colegio de la provincia de Yauli, en Junín, con el que fui a mis primeras olimpiadas nacionales.</p>'),
 ('C/C++ para ESP32<br>2025', '<p>Curso de programación de microcontroladores, en LatinCode.</p>'),
 ('CS50P', '<p>Curso de Python de la Universidad de Harvard. En curso.</p>')])}</section>
-<section class="blanco"><h2>Lo que investigué</h2>{hechos([
-('Sociedad Digital', '<p>Los asistentes de código con inteligencia artificial pueden convertir al programador en alguien que solo valida. Estudié qué autonomía pierde y qué gana.</p>'),
-('Matemática', '<p>Modelé un circuito RLC con la transformada de Laplace.</p>'),
-('Teoría del Conocimiento', '<p>¿Hasta qué punto el fracaso es esencial para producir conocimiento? Un ensayo con Popper, Kuhn y Lakatos.</p>'),
-('Historia', '<p>Las operaciones soviéticas y el cerco del Sexto Ejército alemán en Stalingrado.</p>')])}</section>
+<section class="blanco" id="trabajos"><div class="intro"><h2>Mis trabajos</h2><p>Los que escribí en el Bachillerato Internacional, completos y en PDF.</p></div><ul class="trabajos">{''.join(f'<li><a href="/trabajos/{f}.pdf"><img src="/img/trabajos-{n}.webp" width="720" height="540" loading="lazy" alt=""><b>{t}</b><span>{x}</span><small>{m}, {g} páginas</small></a></li>' for f, n, t, x, m, g in ESCRITOS)}</ul></section>
 <section><h2>De La Oroya a hoy</h2>{hechos([
 ('2023', '<p>Medalla de plata en la XIX ONEM, etapa nacional, y en la etapa regional de Junín del I CONEMATE.</p>'),
 ('2024', '<p>Entro al COAR Lima. Participo en la semifinal del 38.º Campeonato Internacional de Juegos Matemáticos y Lógicos.</p>'),
@@ -157,7 +166,7 @@ CONTACTO = cabeza('Contacto', 'Si trabajas en educación, robótica o ética de 
 ('LinkedIn', f'<p>{a(LINKEDIN, "Ariel Baldeón Macassi")}</p><p>Mi trayectoria y la mejor forma de escribirme.</p>'),
 ('GitHub', f'<p>{a(GITHUB, "ariwdev09")}</p><p>El código de mis proyectos.</p>'),
 ('Correo', f'<p>{a("mailto:arimibm09@gmail.com", "arimibm09@gmail.com")}</p>'),
-('Proyectos en PDF', f'<p>{a(PDF, "Descargar")}</p><p>Un resumen con fotos para guardar o enviar.</p>'),
+('Trabajos en PDF', f'<p>{a(TRABAJOS, "Leer mis investigaciones")}</p><p>Física, matemática, sociedad digital, conocimiento e historia.</p>'),
 ('Páginas web', f'<p>{a(NINAKURU, "Ninakuru")}</p><p>Si buscas una página para tu negocio, escríbeme por ahí. También está en {a("https://www.instagram.com/ninakuruweb/", "Instagram")}.</p>')])}</section>'''
 
 PAGINAS = {
@@ -181,7 +190,7 @@ VIEJOS = "const v=location.hash.slice(1),n=new URLSearchParams(location.search).
 for ruta, (titulo, desc, cuerpo) in PAGINAS.items():
     url = URL + (ruta + '/' if ruta else '')
     datos = {'@context': 'https://schema.org', '@graph': [{'@type': 'ProfilePage' if not ruta else 'WebPage', '@id': url, 'url': url, 'name': titulo, 'inLanguage': 'es', ('mainEntity' if not ruta else 'about'): {'@id': URL + '#ariel'}}, PERSONA]}
-    menu = ''.join(f'<a href="/{r}/"{" aria-current=\"page\"" if r == ruta else ""}>{t}</a>' for r, t in MENU)
+    menu = ''.join(f'<a href="/{r + "/" if r[0] != "#" else r}"{" aria-current=\"page\"" if r == ruta else ""}>{t}</a>' for r, t in MENU)
     html = f'''<!doctype html>
 <html lang="es">
 <head>
@@ -199,17 +208,17 @@ for ruta, (titulo, desc, cuerpo) in PAGINAS.items():
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{URL}img/portada.jpg?v=8">
+<meta property="og:image" content="{URL}img/portada.jpg?v=9">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icono.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="/img/icono.svg?v=9" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
-<link rel="stylesheet" href="/estilo.css?v=8">
+<link rel="stylesheet" href="/estilo.css?v=9">
 <script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>
 {'<script>' + VIEJOS + '</script>' if not ruta else ''}
-<script type="module" src="/js/luces.js?v=8"></script>
-<script type="module" src="/js/escenas.js?v=8"></script>
+<script type="module" src="/js/luces.js?v=9"></script>
+<script type="module" src="/js/escenas.js?v=9"></script>
 </head>
 <body>
 <header class="barra"><a class="marca" href="/">Ariel Baldeón</a><nav aria-label="Secciones">{menu}</nav></header>

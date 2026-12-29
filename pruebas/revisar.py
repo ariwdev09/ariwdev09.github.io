@@ -31,8 +31,11 @@ with sync_playwright() as p:
         g.goto(f'{B}/logros/'); g.locator('#ventanas button').first.click(); assert '1 toque' in g.locator('#marcador').text_content()
         g.goto(f'{B}/estudios/'); g.locator('.lente button').nth(1).click(); assert 'PWM' in g.locator('.toca figcaption').text_content(); g.wait_for_timeout(1100); g.locator('#mando').fill('100'); assert '5,0 mJ' in g.locator('#lectura').text_content(), 'lectura'
         if SAL: g.locator('.toca').screenshot(path=SAL / f'{nombre}-toca.png')
-        g.goto(f'{B}/'); assert g.evaluate("document.querySelector('.viaje').classList.contains('vivo')"), 'sin luces'; g.locator('.temas button').nth(1).click(); assert g.locator('.dicho.ve h3').text_content() == 'Filosofía y poesía.'; g.wait_for_timeout(2600); SAL and g.locator('.gustos').screenshot(path=SAL / f'{nombre}-gustos.png')
-        g.goto(f'{B}/proyectos/'); g.locator('#dile button').first.click(); g.wait_for_timeout(2500); assert 'Hoy tienes' in g.locator('#dice').text_content()
+        g.goto(f'{B}/'); assert g.evaluate("document.querySelector('.viaje').classList.contains('vivo')"), 'sin luces'; g.locator('.temas button').nth(1).click(); assert g.locator('#pasatiempos p:visible').count() == 6 and 'Vallejo' in g.locator('.dicho.ve').text_content(); g.wait_for_timeout(2600); SAL and g.locator('.gustos').screenshot(path=SAL / f'{nombre}-gustos.png')
+        g.goto(f'{B}/proyectos/'); toca = lambda t: g.locator('#opciones button', has_text=t).click(timeout=9000)
+        toca('Planea mi día'); toca('Matemática'); g.locator('#opciones button', has_text='Sí, hazlo').wait_for(timeout=9000); assert 'Libre' in g.locator('#dia .borrador s').text_content() and 'Matemática' not in ''.join(g.locator('#dia li:not(.borrador)').all_text_contents())
+        SAL and g.locator('#nadir').screenshot(path=SAL / f'{nombre}-nadir.png'); toca('Sí, hazlo'); g.locator('#dia .nuevo').wait_for(timeout=9000); assert 'Matemática' in g.locator('#dia .nuevo').text_content()
+        toca('¿Y ahora?'); toca('Mueve robótica'); toca('Déjala ahí'); g.locator('#opciones button').wait_for(timeout=9000); assert '18:00' in g.locator('#dia').text_content(); g.locator('#voz').click(); assert g.locator('#voz').get_attribute('aria-pressed') == 'true'
     if SAL and SOLO == 'pc':
         g = n.new_page(viewport={'width': 1200, 'height': 630}); g.goto(B); g.add_style_tag(content='.barra,.baja{display:none!important}.paso h1{font-size:92px!important}'); g.wait_for_timeout(3500); g.screenshot(path=RAIZ / 'img/portada.jpg', type='jpeg', quality=86)
     n.close()

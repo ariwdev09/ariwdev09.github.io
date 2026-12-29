@@ -46,13 +46,52 @@ function pintaLuces() { const n = luces.filter(Boolean).length; [...$('#ventanas
 $('#ventanas').innerHTML = ORDEN.map(() => '<button type="button"></button>').join(''); $('#ventanas').addEventListener('click', e => { const i = [...$('#ventanas').children].indexOf(e.target); if (i < 0 || luces.every(Boolean)) return; luces = toca(luces, i); pasos++; pintaLuces(); }); $('#otra').addEventListener('click', nuevo); nuevo();
 }
 
-// 4. Nadir: la onda crece mientras responde
-const RESP = { agenda: 'Hoy tienes matemática a las cuatro y una página por entregar. Empieza por la primera.', animo: 'Ayer dijiste lo mismo y a los diez minutos ya estabas dentro. Abre el cuaderno.', dormir: 'Son las diez. Apaga la pantalla. Lo que falta sigue ahí mañana.' };
-let habla = 0, reloj; escena('#onda', (x, w, h, t) => {
-  habla *= .97; if (reloj) habla = 1; x.clearRect(0, 0, w, h); const f = .16 + habla * .84;
-  ['#e07a4d', '#ffc48a', '#6fc3b2', '#f4f7f5'].forEach((c, k) => { x.strokeStyle = c; x.lineWidth = k === 3 ? 4 : 3; x.globalAlpha = k === 3 ? 1 : .75; x.beginPath(); for (let a = 0; a <= w; a += 5) { const u = a / w, e = Math.sin(Math.PI * u) ** 2; x.lineTo(a, h / 2 + e * f * h * .4 * Math.sin(u * (9 + k * 4) + t * (2.4 + k) + k) * (.6 + .4 * Math.sin(t * 5 + u * 20 + k))); } x.stroke(); }); x.globalAlpha = 1;
-});
-$('#dile')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; clearInterval(reloj); const t = RESP[b.dataset.r], d = $('#dice'); $('#dile').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); if (QUIETO) { d.textContent = t; return; } let i = 0; d.textContent = ''; reloj = setInterval(() => { d.textContent = t.slice(0, i += 2); if (i >= t.length) { clearInterval(reloj); reloj = 0; } }, 45); });
+// 4. Nadir: una conversación con decisiones. El borrador cambia la agenda solo después del sí
+const DIA = [['07:00', 'Correr'], ['16:00', 'Libre'], ['18:00', 'Robótica'], ['22:00', 'Dormir']];
+const VUELVE = [['¿Y ahora?', 'inicio']];
+const HABLA = {
+  inicio: ['¿Qué hacemos?', [['Planea mi día', 'plan'], ['Hazme repasar', 'repaso'], ['Mueve robótica', 'mover'], ['No tengo ganas', 'ganas']]],
+  plan: ['Tienes libre de cuatro a seis. Quieres aprobar matemática y también terminar el robot. ¿Cuál de los dos te duele más dejar para mañana?', [['Matemática', 'mate'], ['El robot', 'robot'], ['Decide tú', 'decide']]],
+  decide: ['Puedo ordenar tus horas, pero no elegir lo que te importa. Piensa cuál vas a lamentar no haber hecho.', [['Matemática', 'mate'], ['El robot', 'robot']]],
+  mate: ['Bien. Dos horas de problemas, con el celular en otro cuarto. ¿Lo pongo en tu agenda?', [['Sí, hazlo', 'si'], ['No', 'no']], [1, '16:00', 'Matemática']],
+  robot: ['Entonces termina una sola pieza: el lanzador. ¿Lo pongo en tu agenda?', [['Sí, hazlo', 'si'], ['No', 'no']], [1, '16:00', 'Robot: el lanzador']],
+  mover: ['Puedo pasarla a las cinco, pero se junta con tu rato libre. Mira cómo quedaría. ¿Lo cambio?', [['Sí, hazlo', 'si'], ['Déjala ahí', 'no']], [2, '17:00', 'Robótica']],
+  si: ['Listo, ya está en tu día. Te aviso cinco minutos antes.', VUELVE], no: ['No toqué nada. Tu día sigue igual.', VUELVE],
+  repaso: ['Sin mirar el cuaderno: si apagas un motor que está girando, ¿puede encender un foco?', [['Sí', 'pq'], ['No', 'pista'], ['Dame la respuesta', 'aun']]],
+  aun: ['Todavía no. Primero una pista: por dentro, el motor tiene imanes y cables. ¿Qué pasa cuando uno se mueve cerca del otro?', [['Aparece corriente', 'bien'], ['No pasa nada', 'pista']]],
+  pista: ['Piensa en la dinamo de una bicicleta. La rueda gira y la luz prende. ¿De dónde sale esa energía?', [['Del movimiento', 'bien'], ['De una pila', 'pila']]],
+  pila: ['La dinamo no lleva pila. Si dejas de pedalear, se apaga. ¿Qué era lo único que cambiaba?', [['El movimiento', 'bien']]],
+  pq: ['Correcto, pero acertar no me basta. ¿Por qué puede?', [['Por el movimiento', 'bien'], ['No sé', 'pista']]],
+  bien: ['Eso es. Al girar, el motor trabaja como generador. Llegaste tú, y por eso mañana te vas a acordar.', [['Otra pregunta', 'otra'], ['Ya está', 'inicio']]],
+  otra: ['Ahora explícamelo como si yo tuviera ocho años. Si te trabas en una parte, esa es la que falta estudiar.', VUELVE],
+  ganas: ['Te creo. ¿Es cansancio o es que no sabes por dónde empezar?', [['Cansancio', 'cansa'], ['No sé empezar', 'empieza']]],
+  cansa: ['Entonces descansa veinte minutos, lejos de la pantalla. Después haces un solo problema y decides si sigues.', VUELVE],
+  empieza: ['Abre el cuaderno y copia el enunciado del primer problema. Solo eso. Lo difícil era sentarse.', VUELVE] };
+if ($('#orbe')) {
+  const charla = $('#charla'), op = $('#opciones'), est = $('#estado'), voz = $('#voz'); let modo = 'oye', fuerza = 0, pide = null, dia = DIA.map(d => [...d]), turno = 0, conVoz = false;
+  const di = m => { modo = m; est.textContent = { oye: 'Te escucho', piensa: 'Pensando', habla: 'Hablando', espera: 'Espero tu sí' }[m]; };
+  const pintaDia = (nuevo = -1) => { $('#dia').innerHTML = dia.map((d, i) => { const b = pide && pide[0] === i; return `<li class="${b ? 'borrador' : i === nuevo ? 'nuevo' : ''}"><time>${d[0]}</time>${b ? `<span><s>${d[1]}${d[0] !== pide[1] ? ', ' + d[0] : ''}</s> <b>${pide[2]}${d[0] !== pide[1] ? ', ' + pide[1] : ''}</b><small>Borrador</small></span>` : `<span>${d[1]}</span>`}</li>`; }).join(''); };
+  const burbuja = (c, t = '') => { const p = document.createElement('p'); p.className = c; p.textContent = t; charla.append(p); while (charla.children.length > 4) charla.firstChild.remove(); return p; };
+  const botones = l => { op.innerHTML = ''; l.forEach(([t, k]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => sigue(k, t)); op.append(b); }); };
+  const espera = ms => new Promise(r => setTimeout(r, QUIETO ? 0 : ms));
+  async function sigue(k, dicho) {
+    const yo = ++turno, [t, sal, cambio] = HABLA[k], foco = op.contains(document.activeElement); globalThis.speechSynthesis?.cancel(); op.innerHTML = ''; if (dicho) burbuja('de-ti', dicho); di('piensa'); await espera(650); if (yo !== turno) return;
+    let nuevo = -1; if (k === 'si' && pide) { nuevo = pide[0]; dia[nuevo] = [pide[1], pide[2]]; dia.sort((a, b) => a[0] < b[0] ? -1 : 1); } pide = cambio || null; pintaDia(nuevo);
+    di('habla'); if (conVoz) { const v = new SpeechSynthesisUtterance(t); v.lang = 'es-PE'; const e = speechSynthesis.getVoices().filter(o => o.lang.startsWith('es')); v.voice = e.find(o => /PE|MX|US|419/.test(o.lang)) || e[0] || null; v.rate = 1.03; speechSynthesis.speak(v); }
+    const p = burbuja('de-nadir', t); if (!QUIETO) { p.setAttribute('aria-hidden', 'true'); const letras = p.textContent; p.style.minHeight = p.offsetHeight + 'px'; for (let i = 0; i <= letras.length; i += 2) { if (yo !== turno) { p.textContent = letras; return; } p.textContent = letras.slice(0, i); await espera(26); } p.textContent = letras; p.removeAttribute('aria-hidden'); p.style.minHeight = ''; }
+    di(cambio ? 'espera' : 'oye'); botones(sal); if (foco) op.firstChild?.focus({ preventScroll: true });
+  }
+  voz.hidden = !('speechSynthesis' in globalThis); voz.addEventListener('click', () => { conVoz = !conVoz; voz.setAttribute('aria-pressed', conVoz); voz.textContent = conVoz ? 'Con voz: tocar para callar' : 'Que hable en voz alta'; if (!conVoz) speechSynthesis.cancel(); });
+  pintaDia(); botones(HABLA.inicio[1]);
+  const COL = { oye: ['#6fc3b2', '#ffc48a'], piensa: ['#ffc48a', '#e07a4d'], habla: ['#ffc48a', '#f4f7f5'], espera: ['#e07a4d', '#ffc48a'] }; let giro = 0, ant = 0;
+  escena('#orbe', (x, w, h, t, p) => {
+    const dt = Math.min(.05, Math.max(0, t - ant)); ant = t; giro += dt * ({ piensa: 2.6, habla: .8, espera: .15 }[modo] || .35); const meta = modo === 'habla' ? .55 + .45 * Math.abs(Math.sin(t * 7) * Math.sin(t * 3.1)) : modo === 'piensa' ? .3 : .12 + .06 * Math.sin(t * 1.6); fuerza += (meta - fuerza) * .16;
+    x.clearRect(0, 0, w, h); const cx = w / 2, cy = h / 2, R = Math.min(w, h) * .43, [c1, c2] = COL[modo], dx = p.on ? (p.x - cx) / w : 0, dy = p.on ? (p.y - cy) / h : 0;
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, R * (.5 + fuerza * .5)); g.addColorStop(0, c2 + 'cc'); g.addColorStop(.35, c1 + '44'); g.addColorStop(1, c1 + '00'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (let k = 0; k < 5; k++) { const n = 46 + k * 18, r0 = R * (.34 + k * .15), s = k % 2 ? -1 : 1; x.fillStyle = k % 2 ? c2 : c1; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + giro * s * (1 - k * .14), o = Math.sin(a * (3 + k) + t * (2 + k * .6)) * fuerza * R * .11, r = r0 + o; let px = cx + Math.cos(a) * r + dx * k * 16, py = cy + Math.sin(a) * r * (1 - .05 * k * Math.abs(Math.sin(giro * .3))) + dy * k * 16; if (p.on) { const ex = px - p.x, ey = py - p.y, d = Math.hypot(ex, ey) || 1; if (d < 60) { px += ex / d * (60 - d) * .45; py += ey / d * (60 - d) * .45; } } x.globalAlpha = .35 + .65 * Math.abs(Math.sin(a * 2 + t + k)); x.beginPath(); x.arc(px, py, 1.3 + fuerza * 1.5 + (k === 0 ? .8 : 0), 0, 7); x.fill(); } }
+    x.globalAlpha = 1; x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, R * (.1 + fuerza * .09), 0, 7); x.fill();
+  });
+}
 
 // 5. Foto con puntos: tocar uno acerca la imagen a esa parte. Volver a tocarlo muestra todo
 document.querySelectorAll('.toca').forEach(f => { const l = f.querySelector('.lente'), bs = [...l.querySelectorAll('button')], [b, d] = f.querySelector('figcaption').children, guia = b.textContent; let act = null;
