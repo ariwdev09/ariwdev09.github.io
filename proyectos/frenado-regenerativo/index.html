@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frenado regenerativo, experimento de Ariel Baldeón Macassi</title>
+<meta name="description" content="Experimento de Ariel Baldeón Macassi con Arduino: cuánta energía devuelve un motor al frenar.">
+<meta name="author" content="Ariel Miguel Aldo Baldeón Macassi">
+<meta name="theme-color" content="#0b2422">
+<link rel="canonical" href="https://ariwdev09.github.io/proyectos/frenado-regenerativo/">
+<link rel="me" href="https://www.linkedin.com/in/ariel-baldeon-macassi/"><link rel="me" href="https://github.com/ariwdev09">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://ariwdev09.github.io/proyectos/frenado-regenerativo/">
+<meta property="og:title" content="Frenado regenerativo, experimento de Ariel Baldeón Macassi">
+<meta property="og:description" content="Experimento de Ariel Baldeón Macassi con Arduino: cuánta energía devuelve un motor al frenar.">
+<meta property="og:image" content="https://ariwdev09.github.io/img/portada.jpg?v=10">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icono.svg?v=10" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+<link rel="stylesheet" href="/estilo.css?v=10">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://ariwdev09.github.io/proyectos/frenado-regenerativo/", "url": "https://ariwdev09.github.io/proyectos/frenado-regenerativo/", "name": "Frenado regenerativo, experimento de Ariel Baldeón Macassi", "inLanguage": "es", "about": {"@id": "https://ariwdev09.github.io/#ariel"}}, {"@type": "Person", "@id": "https://ariwdev09.github.io/#ariel", "name": "Ariel Miguel Aldo Baldeón Macassi", "alternateName": ["Ariel Baldeón Macassi", "Ariel Baldeón", "ariwdev09"], "givenName": "Ariel Miguel Aldo", "familyName": "Baldeón Macassi", "url": "https://ariwdev09.github.io/", "image": "https://ariwdev09.github.io/img/ariel-miguel-aldo-baldeon-macassi.webp", "nationality": {"@type": "Country", "name": "Perú"}, "birthPlace": {"@type": "Place", "name": "La Oroya, Junín, Perú"}, "description": "Estudiante peruano interesado en inteligencia artificial, robótica asistiva y matemática.", "alumniOf": [{"@type": "HighSchool", "name": "Colegio Mayor Secundario Presidente del Perú - COAR Lima"}, {"@type": "HighSchool", "name": "I.E. José Gálvez Barrenechea"}], "award": ["Medalla de plata, XIX Olimpiada Nacional Escolar de Matemática (ONEM 2023)", "Finalista nacional, Samsung Solve for Tomorrow 2026 (ParaBot, en equipo)", "Medalla de plata, etapa regional Junín, I CONEMATE 2023"], "knowsAbout": ["Inteligencia artificial", "Ética de la inteligencia artificial", "Robótica asistiva", "Matemática", "Python", "C++", "Arduino"], "sameAs": ["https://www.linkedin.com/in/ariel-baldeon-macassi/", "https://github.com/ariwdev09"]}]}</script>
+
+<script type="module" src="/js/luces.js?v=10"></script>
+<script type="module" src="/js/escenas.js?v=10"></script>
+</head>
+<body>
+<header class="barra"><a class="marca" href="/">Ariel Baldeón</a><button type="button" class="abre" aria-expanded="false" aria-controls="menu">Menú</button><nav id="menu" aria-label="Secciones"><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/logros/">Logros</a><a href="/estudios/">Estudios</a><a href="/pasatiempos/">Pasatiempos</a><a href="/ideas/">Ideas</a><a href="/contacto/">Contacto</a></nav></header>
+<main><section class="cabeza"><canvas data-fig="onda" aria-hidden="true"></canvas><div><p class="volver"><a href="/proyectos/">Proyectos</a></p><h1>Frenado regenerativo</h1><p>¿Cuánta energía devuelve un motor al frenar? Armé este experimento para mi monografía de Física.</p></div></section>
+<section class="noche" id="experimento"><figure class="toca"><div class="marco"><div class="lente"><img src="/img/proyectos/experimento.webp?v=10" width="1400" height="788" alt="Mesa con laptop, multímetro, osciloscopio, fuente, motor y circuito con Arduino" loading="lazy" decoding="async"><button type="button" style="left:60%;top:53%" data-t="Motor" data-d="El motor de corriente continua que freno para recuperar su energía." aria-label="Motor"></button><button type="button" style="left:37%;top:65%" data-t="Arduino" data-d="Genera la señal PWM y cambia cuánto dura cada pulso." aria-label="Arduino"></button><button type="button" style="left:44%;top:75%" data-t="Capacitor" data-d="Guarda la energía que se recupera al frenar." aria-label="Capacitor"></button><button type="button" style="left:54%;top:34%" data-t="Osciloscopio" data-d="Muestra cómo sube y cae el voltaje en cada frenado." aria-label="Osciloscopio"></button><button type="button" style="left:7%;top:52%" data-t="Multímetro" data-d="Mide el voltaje con el que calculo la energía." aria-label="Multímetro"></button></div></div><figcaption aria-live="polite"><b>Toca un punto para recorrer mi experimento.</b><span></span></figcaption></figure></section>
+<section class="noche dos medida"><div><h2>Lo que medí</h2><p>Probé seis niveles, cinco veces cada uno. A más ciclo de trabajo, más energía vuelve, pero cada vez aumenta menos.</p>
+<p id="lectura" aria-live="polite">Con 40 % del pulso encendido, el capacitor guarda 3,3 mJ.</p><input type="range" id="mando" min="5" max="100" value="40" aria-label="Ciclo de trabajo de la señal PWM, en porcentaje"></div>
+<figure class="escena"><canvas id="medida" role="img" aria-label="Gráfico de la energía recuperada según el ciclo de trabajo: sube de 0,9 milijulios al 10,7 por ciento a 5,1 milijulios al 100 por ciento"></canvas><figcaption>Energía recuperada, en milijulios, según el ciclo de trabajo. Los círculos son mis mediciones y la línea es el modelo que ajusté (R² de 0,996).</figcaption></figure></section>
+<section class="blanco"><div class="intro"><h2>¿A dónde se fue la energía?</h2><p>Solo recuperé el 6,5 % de la energía del motor. Buscar el resto fue lo más interesante del trabajo.</p></div>
+<ul class="reparto"><li style="flex-grow:70.6"><b>70,6 %</b><span>Se perdió en rozamiento y en la resistencia del circuito.</span></li><li style="flex-grow:19.9"><b>19,9 %</b><span>Se quedó girando en el motor.</span></li><li style="flex-grow:9.5"><b>6,5 %</b><span>Llegó al capacitor.</span></li></ul><p class="nota">El 3 % que falta se lo llevó el diodo.</p>
+<div class="par-plano"><figure class="plano"><img src="/img/proyectos/circuito.webp?v=10" width="1302" height="859" alt="Esquema del circuito con motor, relés, transistores, diodo y capacitor" loading="lazy" decoding="async"><figcaption>El circuito que diseñé en Multisim. Los relés pasan el motor de la fuente al capacitor, y el transistor decide cuánto frena.</figcaption></figure><figure class="plano"><img src="/img/ariel-baldeon-laboratorio.webp" width="840" height="1052" loading="lazy" alt="Ariel Baldeón Macassi con guardapolvo junto a su circuito, el multímetro y el osciloscopio"><figcaption>Con el montaje, en el laboratorio del COAR Lima.</figcaption></figure></div></section>
+<section class="sigue"><a class="boton" href="/trabajos/monografia-fisica-frenado-regenerativo.pdf">Leer la monografía</a></section></main>
+<footer><p>Ariel Miguel Aldo Baldeón Macassi</p><a href="https://www.linkedin.com/in/ariel-baldeon-macassi/" rel="me">LinkedIn</a><a href="https://github.com/ariwdev09" rel="me">GitHub</a></footer>
+</body>
+</html>

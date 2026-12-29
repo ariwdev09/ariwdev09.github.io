@@ -64,3 +64,5 @@ if (gus) { const c = gus.querySelector('canvas'), M = motor(c), bs = [...gus.que
   if (M) { otra = corre(c, t => { if (!M.figs[a]) return; const m = QUIETO ? 1 : lim((t - ini) / 1.5), g = M.P[0] < 9000 ? M.P[0] / M.w * .9 : 0; giro += ((QUIETO ? 0 : Math.sin(t * .6) * .4) + g - giro) * .05; const l = [0, 0, Math.min(M.w, M.h) * .43, giro]; M.pinta(M.figs[de] ? de : a, a, m, l, l, QUIETO ? 1 : t); }); dedo(M, c); new ResizeObserver(() => { M.mide(); otra(); }).observe(c); bs.forEach((b, i) => trae(b.dataset.fig).then(f => { M.pon(i, f); otra(); }).catch(() => {})); } else c.hidden = true;
   bs.forEach((b, i) => b.addEventListener('click', () => { tocado = true; elige(i); })); elige(0);
   if (!QUIETO) new IntersectionObserver(l => { clearInterval(reloj); if (l.at(-1).isIntersecting) reloj = setInterval(() => { if (!tocado) elige((a + 1) % bs.length); }, 5200); }, { threshold: .4 }).observe(gus); }
+// En celular el menú se abre con un botón
+const abre = document.querySelector('.abre'); abre?.addEventListener('click', () => abre.setAttribute('aria-expanded', abre.getAttribute('aria-expanded') !== 'true'));
