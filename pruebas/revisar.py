@@ -20,7 +20,7 @@ with sync_playwright() as p:
             json.loads(g.locator('script[type="application/ld+json"]').text_content())
             fuera |= {x for x in g.eval_on_selector_all('a[href^=http]', 'l=>l.map(a=>a.href)') if not x.startswith(B)}
             for x in g.eval_on_selector_all('a[href^="/"]', 'l=>l.map(a=>a.pathname)'):
-                if not (RAIZ / x.strip('/') / 'index.html').exists(): malos.append('enlace ' + x)
+                if not (RAIZ / x.strip('/') / ('' if '.' in x else 'index.html')).exists(): malos.append('enlace ' + x)
             if SAL:
                 if r == '':
                     for k in range(5): g.evaluate(f"scrollTo(0,(document.querySelector('.viaje').offsetHeight-innerHeight)*{k}/4)"); g.wait_for_timeout(2300); g.screenshot(path=SAL / f'{nombre}-v{k}.png')
@@ -29,9 +29,9 @@ with sync_playwright() as p:
                 for y in range(0, g.evaluate('document.body.scrollHeight'), h): g.evaluate(f'scrollTo(0,{y})'); g.wait_for_timeout(120)
                 g.screenshot(path=SAL / f'{nombre}-{r.strip("/") or "inicio"}.png', full_page=True)
         g.goto(f'{B}/logros/'); g.locator('#ventanas button').first.click(); assert '1 toque' in g.locator('#marcador').text_content()
-        g.goto(f'{B}/estudios/'); g.locator('.lente button').nth(1).click(); assert 'PWM' in g.locator('.toca figcaption').text_content(); g.wait_for_timeout(1100)
+        g.goto(f'{B}/estudios/'); g.locator('.lente button').nth(1).click(); assert 'PWM' in g.locator('.toca figcaption').text_content(); g.wait_for_timeout(1100); g.locator('#mando').fill('100'); assert '5,0 mJ' in g.locator('#lectura').text_content(), 'lectura'
         if SAL: g.locator('.toca').screenshot(path=SAL / f'{nombre}-toca.png')
-        g.goto(f'{B}/'); assert g.evaluate("document.querySelector('.viaje').classList.contains('vivo')"), 'sin luces'
+        g.goto(f'{B}/'); assert g.evaluate("document.querySelector('.viaje').classList.contains('vivo')"), 'sin luces'; g.locator('.temas button').nth(1).click(); assert g.locator('.dicho.ve h3').text_content() == 'Filosofía y poesía.'; g.wait_for_timeout(2600); SAL and g.locator('.gustos').screenshot(path=SAL / f'{nombre}-gustos.png')
         g.goto(f'{B}/proyectos/'); g.locator('#dile button').first.click(); g.wait_for_timeout(2500); assert 'Hoy tienes' in g.locator('#dice').text_content()
     if SAL and SOLO == 'pc':
         g = n.new_page(viewport={'width': 1200, 'height': 630}); g.goto(B); g.add_style_tag(content='.barra,.baja{display:none!important}.paso h1{font-size:92px!important}'); g.wait_for_timeout(3500); g.screenshot(path=RAIZ / 'img/portada.jpg', type='jpeg', quality=86)

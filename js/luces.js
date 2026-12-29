@@ -11,7 +11,7 @@ v=vec4(mix(ca,cb,k)*(1.12+.25*sin(t*(1.+y*2.)+s*600.)),1);}`;
 const FRAG = `precision mediump float;varying vec4 v;void main(){float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.25,r);gl_FragColor=vec4(v.rgb*a,max(v.r,max(v.g,v.b))*a);}`;
 
 export async function trae(n) {
-  const b = await (await fetch(`/datos/${n}.bin?v=7`)).arrayBuffer(), i = new Int16Array(b, 0, N * 3), p = new Float32Array(N * 3); for (let k = 0; k < p.length; k++) p[k] = i[k] / 27000; return { p, c: new Uint8Array(b, N * 6, N * 3) };
+  const b = await (await fetch(`/datos/${n}.bin?v=8`)).arrayBuffer(), i = new Int16Array(b, 0, N * 3), p = new Float32Array(N * 3); for (let k = 0; k < p.length; k++) p[k] = i[k] / 27000; return { p, c: new Uint8Array(b, N * 6, N * 3) };
 }
 export function motor(canvas) {
   const g = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' }); if (!g) return null;
@@ -56,3 +56,11 @@ const cab = document.querySelector('.cabeza canvas');
 if (cab) { const M = motor(cab); if (M) { let ini = 0, giro = 0; const zona = cab.parentElement, lugar = g => M.w > 860 ? [M.w * .27, 0, Math.min(M.w * .2, M.h * .43), g] : [0, M.h * .5 - M.w * .44, M.w * .36, g];
   const otra = corre(cab, t => { if (!M.figs[1]) return; ini ||= t; const meneo = M.P[0] < 9000 ? M.P[0] / M.w * .8 : 0; giro += (Math.sin(t * .5) * .35 + meneo - giro) * .05; M.pinta(0, 1, QUIETO ? 1 : lim((t - ini) / 2.1), [0, 0, 1, 0], lugar(QUIETO ? 0 : giro), QUIETO ? 1 : t); }); dedo(M, zona);
   new ResizeObserver(() => { M.mide(); M.pon(0, polvo(M.w, M.h)); otra(); }).observe(cab); trae(cab.dataset.fig).then(f => { M.pon(1, f); otra(); }).catch(() => {}); } }
+// Lo que me gusta: un solo grupo de luces que cambia de figura al elegir un tema
+const gus = document.querySelector('.gustos');
+if (gus) { const c = gus.querySelector('canvas'), M = motor(c), bs = [...gus.querySelectorAll('button')], ts = [...gus.querySelectorAll('.dicho')]; let de = 0, a = 0, ini = -9, giro = 0, tocado = false, reloj = 0;
+  const elige = i => { if (i === a && ts[i].classList.contains('ve')) return; de = a; a = i; ini = performance.now() / 1000; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ts.forEach((t, k) => t.classList.toggle('ve', k === i)); otra(); };
+  let otra = () => {}; gus.classList.add('vivo');
+  if (M) { otra = corre(c, t => { if (!M.figs[a]) return; const m = QUIETO ? 1 : lim((t - ini) / 1.5), g = M.P[0] < 9000 ? M.P[0] / M.w * .9 : 0; giro += ((QUIETO ? 0 : Math.sin(t * .6) * .4) + g - giro) * .05; const l = [0, 0, Math.min(M.w, M.h) * .43, giro]; M.pinta(M.figs[de] ? de : a, a, m, l, l, QUIETO ? 1 : t); }); dedo(M, c); new ResizeObserver(() => { M.mide(); otra(); }).observe(c); bs.forEach((b, i) => trae(b.dataset.fig).then(f => { M.pon(i, f); otra(); }).catch(() => {})); } else c.hidden = true;
+  bs.forEach((b, i) => b.addEventListener('click', () => { tocado = true; elige(i); })); elige(0);
+  if (!QUIETO) new IntersectionObserver(l => { clearInterval(reloj); if (l.at(-1).isIntersecting) reloj = setInterval(() => { if (!tocado) elige((a + 1) % bs.length); }, 5200); }, { threshold: .4 }).observe(gus); }

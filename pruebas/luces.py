@@ -54,11 +54,35 @@ def foco():
 def avion():
     im, d = lienzo(); d.line([(60, 430), (850, 90), (610, 790), (400, 560), (60, 430)], fill='#f4f7f5', width=17, joint='curve'); d.line([(850, 90), (400, 560), (395, 780), (490, 650)], fill='#7dffcf', width=14)
     d.arc([-300, 480, 330, 1000], 270, 350, fill='#ffc48a', width=9); return suma(im, .3)
-FIG = {'robot': robot(sys.argv[1]), 'medalla': medalla(), 'nadir': nadir(), 'web': web(sys.argv[2]), 'onda': onda(), 'foco': foco(), 'avion': avion()}
+def baila():
+    im, d = lienzo(); T = dict(fill='#f4f7f5', joint='curve'); d.arc([90, 120, 830, 860], 200, 330, fill='#ffc48a', width=10); d.arc([150, 220, 780, 900], 20, 130, fill='#7dffcf', width=10); d.ellipse([412, 62, 528, 188], fill='#ffd98a')
+    for l, g in (([(462, 215), (430, 440)], 84), ([(465, 235), (610, 190), (700, 50)], 38), ([(455, 235), (300, 300), (190, 200)], 38)): d.line(l, width=g, **T)
+    for l in ([(440, 440), (520, 620), (440, 820), (520, 836)], [(420, 440), (240, 510), (150, 690), (90, 660)]): d.line(l, width=50, fill='#53b8d8', joint='curve')
+    return suma(im, .3)
+def libro():
+    im, d = lienzo()
+    for s in (-1, 1):
+        x = lambda v: 450 + s * v; d.polygon([(x(8), 300), (x(150), 235), (x(400), 270), (x(400), 700), (x(150), 660), (x(8), 730)], outline='#f4f7f5', width=16)
+        for k in range(6): d.line([(x(55), 372 + k * 56), (x(150), 330 + k * 56), (x(345 - 60 * (k % 3)), 352 + k * 56)], fill='#7dffcf', width=9)
+    for k in range(-3, 4): d.line([(450 + k * 60, 190 - 14 * (3 - abs(k))), (450 + k * 105, 60 - 20 * (3 - abs(k)))], fill='#ffc48a', width=11)
+    return suma(im, .2)
+def pesa():
+    im, d = lienzo(); d.line([(150, 640), (750, 260)], fill='#cfe3dd', width=40)
+    for t, g, c in ((.12, 200, '#ffc48a'), (.22, 260, '#ff9a5c'), (.78, 260, '#ff9a5c'), (.88, 200, '#ffc48a')):
+        x, y = 60 + 780 * t, 697 - 494 * t; n = np.array([494, 780]) / 923 * g / 1; d.line([(x - n[0], y - n[1]), (x + n[0], y + n[1])], fill=c, width=62)
+    return suma(im, .25)
+def nota():
+    im, d = lienzo(); d.ellipse([150, 610, 350, 780], fill='#ffc48a'); d.ellipse([560, 530, 760, 700], fill='#ffc48a'); d.line([(335, 690), (335, 190)], fill='#f4f7f5', width=28); d.line([(745, 610), (745, 110)], fill='#f4f7f5', width=28); d.polygon([(321, 180), (759, 100), (759, 215), (321, 295)], fill='#f4f7f5')
+    for k in range(3): d.arc([-10 - k * 45, 330 - k * 45, 130 + k * 45, 470 + k * 45], 300, 60, fill='#7dffcf', width=11)
+    return suma(im, .2)
+def charla():
+    im, d = lienzo(); d.rounded_rectangle([40, 90, 590, 430], 70, outline='#ffc48a', width=20); d.line([(150, 430), (120, 540), (260, 430)], fill='#ffc48a', width=20, joint='curve'); d.rounded_rectangle([310, 480, 860, 780], 70, outline='#7dffcf', width=20); d.line([(740, 780), (780, 880), (630, 780)], fill='#7dffcf', width=20, joint='curve')
+    d.text((315, 262), '¿Y si no?', font=fuente(112), fill='#f4f7f5', anchor='mm'); d.text((585, 632), 'A ver...', font=fuente(112), fill='#f4f7f5', anchor='mm'); return suma(im, .15)
+FIG = {'robot': robot(sys.argv[1]), 'medalla': medalla(), 'nadir': nadir(), 'web': web(sys.argv[2]), 'onda': onda(), 'foco': foco(), 'avion': avion(), 'baila': baila(), 'libro': libro(), 'pesa': pesa(), 'nota': nota(), 'charla': charla()}
 for n, (p, c) in FIG.items(): o = az.permutation(N); (RAIZ / 'datos' / f'{n}.bin').write_bytes((np.clip(p[o], -1.2, 1.2) * 27000).astype('<i2').tobytes() + c[o].astype('u1').tobytes())
 if len(sys.argv) > 3:
-    v = Image.new('RGB', (2100, 300), '#07181a')
+    v = Image.new('RGB', (3600, 300), '#07181a')
     for k, (p, c) in enumerate(FIG.values()):
-        for (x, y, z), q in zip(p, c): v.putpixel((min(2099, max(0, int(k * 300 + 150 + x * 140))), min(299, max(0, int(150 - y * 140)))), tuple(int(t) for t in q))
+        for (x, y, z), q in zip(p, c): v.putpixel((min(3599, max(0, int(k * 300 + 150 + x * 140))), min(299, max(0, int(150 - y * 140)))), tuple(int(t) for t in q))
     v.save(sys.argv[3])
 print(*FIG)

@@ -63,3 +63,15 @@ document.querySelectorAll('.toca').forEach(f => { const l = f.querySelector('.le
 const ojo = new IntersectionObserver(l => l.filter(e => e.isIntersecting).forEach((e, i) => { ojo.unobserve(e.target); setTimeout(() => e.target.classList.add('on'), QUIETO ? 0 : 180 + i * 230); }), { threshold: .35 }); document.querySelectorAll('.ventana').forEach(v => ojo.observe(v));
 // 7. Las piezas se inclinan hacia el cursor
 if (!QUIETO && matchMedia('(hover:hover)').matches) document.querySelectorAll('.piezas li>*').forEach(a => { const f = a.querySelector('.foto-p'); a.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--ry', ((e.clientX - r.x) / r.width - .5) * 9 + 'deg'); f.style.setProperty('--rx', (.5 - lim((e.clientY - r.y) / r.height)) * 9 + 'deg'); }); a.addEventListener('pointerleave', () => { f.style.removeProperty('--rx'); f.style.removeProperty('--ry'); }); });
+
+// 8. Mi experimento: los seis puntos que medí y la curva que los une. Mueve el control para leerla
+const mando = $('#mando');
+if (mando) { const DATOS = [[10.72, .909], [20.46, 1.992], [40.23, 3.147], [60.14, 4.014], [80.03, 4.56], [100, 5.122]], E = d => 7.11 * (d / (d + 19.1)) ** 2, num = v => v.toFixed(1).replace('.', ','); let va = 40;
+  const lee = () => { $('#lectura').innerHTML = `Con <b>${mando.value} %</b> del pulso encendido, el capacitor guarda <b>${num(E(+mando.value))} mJ</b>.`; }; mando.addEventListener('input', lee); lee();
+  escena('#medida', (x, w, h, t) => { va += (+mando.value - va) * (QUIETO ? 1 : .16); x.clearRect(0, 0, w, h); const iz = 46, ab = h - 44, X = d => iz + d / 100 * (w - iz - 22), Y = e => ab - e / 6 * (ab - 18); x.font = '500 15px Archivo'; x.textBaseline = 'middle';
+    for (let e = 0; e <= 6; e += 2) { x.strokeStyle = '#ffffff24'; x.lineWidth = 1; x.beginPath(); x.moveTo(iz, Y(e)); x.lineTo(w - 22, Y(e)); x.stroke(); x.fillStyle = '#c4d4ce'; x.textAlign = 'right'; x.fillText(e, iz - 12, Y(e)); }
+    x.textAlign = 'center'; for (let d = 0; d <= 100; d += 25) x.fillText(d + ' %', Math.min(X(d), w - 24), ab + 22);
+    const llega = QUIETO ? 100 : lim(t / 1.8) * 100; x.beginPath(); x.moveTo(X(0), Y(0)); for (let d = 0; d <= va; d++) x.lineTo(X(d), Y(E(d))); x.lineTo(X(va), Y(E(va))); x.lineTo(X(va), Y(0)); x.fillStyle = '#ffc48a26'; x.fill();
+    x.beginPath(); for (let d = 0; d <= llega; d += 1) x.lineTo(X(d), Y(E(d))); x.strokeStyle = '#ffc48a'; x.lineWidth = 3; x.stroke();
+    DATOS.forEach(([d, e]) => { if (d > llega + 1) return; x.fillStyle = '#0b2422'; x.strokeStyle = '#7dffcf'; x.lineWidth = 3; x.beginPath(); x.arc(X(d), Y(e), 6, 0, 7); x.fill(); x.stroke(); });
+    x.strokeStyle = '#ffffff8c'; x.lineWidth = 1.5; x.setLineDash([4, 5]); x.beginPath(); x.moveTo(X(va), Y(0)); x.lineTo(X(va), Y(E(va))); x.stroke(); x.setLineDash([]); x.fillStyle = '#fff'; x.beginPath(); x.arc(X(va), Y(E(va)), 8, 0, 7); x.fill(); }); }
