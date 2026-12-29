@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos de Ariel Baldeón Macassi</title>
+<meta name="description" content="ParaBot, robot para deporte adaptado; Nadir, asistente de voz; Trascendencia, plataforma de cuidadores Enerpazo y otros proyectos de Ariel Baldeón Macassi.">
+<meta name="author" content="Ariel Miguel Aldo Baldeón Macassi">
+<meta name="theme-color" content="#0b2422">
+<link rel="canonical" href="https://ariwdev09.github.io/proyectos/">
+<link rel="me" href="https://www.linkedin.com/in/ariel-baldeon-macassi/"><link rel="me" href="https://github.com/ariwdev09">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://ariwdev09.github.io/proyectos/">
+<meta property="og:title" content="Proyectos de Ariel Baldeón Macassi">
+<meta property="og:description" content="ParaBot, robot para deporte adaptado; Nadir, asistente de voz; Trascendencia, plataforma de cuidadores Enerpazo y otros proyectos de Ariel Baldeón Macassi.">
+<meta property="og:image" content="https://ariwdev09.github.io/img/portada.jpg?v=6">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icono.svg?v=6" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+<link rel="stylesheet" href="/estilo.css?v=6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://ariwdev09.github.io/proyectos/", "url": "https://ariwdev09.github.io/proyectos/", "name": "Proyectos de Ariel Baldeón Macassi", "inLanguage": "es", "about": {"@id": "https://ariwdev09.github.io/#ariel"}}, {"@type": "Person", "@id": "https://ariwdev09.github.io/#ariel", "name": "Ariel Miguel Aldo Baldeón Macassi", "alternateName": ["Ariel Baldeón Macassi", "Ariel Baldeón", "ariwdev09"], "givenName": "Ariel Miguel Aldo", "familyName": "Baldeón Macassi", "url": "https://ariwdev09.github.io/", "image": "https://ariwdev09.github.io/img/ariel-miguel-aldo-baldeon-macassi.webp", "nationality": {"@type": "Country", "name": "Perú"}, "birthPlace": {"@type": "Place", "name": "La Oroya, Junín, Perú"}, "description": "Estudiante peruano interesado en inteligencia artificial, robótica asistiva y matemática.", "alumniOf": [{"@type": "HighSchool", "name": "Colegio Mayor Secundario Presidente del Perú - COAR Lima"}, {"@type": "HighSchool", "name": "I.E. José Gálvez Barrenechea"}], "award": ["Medalla de plata, XIX Olimpiada Nacional Escolar de Matemática (ONEM 2023)", "Finalista nacional, Samsung Solve for Tomorrow 2026 (ParaBot, en equipo)", "Medalla de plata, etapa regional Junín, I CONEMATE 2023"], "knowsAbout": ["Inteligencia artificial", "Ética de la inteligencia artificial", "Robótica asistiva", "Matemática", "Python", "C++", "Arduino"], "sameAs": ["https://www.linkedin.com/in/ariel-baldeon-macassi/", "https://github.com/ariwdev09"]}]}</script>
+
+<script type="module" src="/js/escenas.js?v=6"></script>
+</head>
+<body>
+<header class="barra"><a class="marca" href="/">Ariel Baldeón</a><nav aria-label="Secciones"><a href="/logros/">Logros</a><a href="/proyectos/" aria-current="page">Proyectos</a><a href="/estudios/">Estudios</a><a href="/ideas/">Ideas</a><a href="/contacto/">Contacto</a></nav></header>
+<main><div class="cabeza"><h1>Proyectos</h1><p>Robots, programas y experimentos. Los que hice en equipo lo dicen, y también lo que todavía les falta.</p></div>
+<section class="dos blanco" id="parabot"><div><h2>ParaBot</h2>
+<p>Un robot para que deportistas con discapacidad entrenen con más autonomía. Lo hicimos en equipo en el COAR Lima y llegó a la final nacional de Samsung Solve for Tomorrow 2026.</p>
+<p><strong>Módulo Liebre.</strong> Guía a un corredor ciego por una línea de la pista. El corredor se sujeta de un asta y el robot mide el tiempo, la distancia y la velocidad.</p>
+<p><strong>Lanzador adaptativo.</strong> Recoge la pelota, la eleva, apunta y la lanza a una persona en silla de ruedas.</p>
+<p>Usa un Arduino Mega y se maneja por Bluetooth desde una página web. Si se pierde la señal, se detiene solo. El reconocimiento del corredor con cámara sigue pendiente.</p>
+<p><a href="https://ariwdev09.github.io/parabot-app/">Abrir la app que lo maneja</a><br><a href="https://github.com/ariwdev09/parabot-app">Ver el código de la app</a></p></div>
+<figure class="escena"><canvas id="pista" aria-hidden="true"></canvas><figcaption>El robot sigue la línea y el corredor sigue al robot. Mueve el dedo o el cursor para doblar la pista.</figcaption></figure></section>
+<section class="dos noche" id="nadir"><div><h2>Nadir</h2>
+<p>Mi asistente de voz. Lee mi agenda, planifica el día, me hace repasar lo que estudio y me lee libros en voz alta. Funciona en la laptop, la tablet y el celular.</p>
+<p>Lo construí en Python y JavaScript, con Claude como cerebro. Tiene una regla: no envía, gasta ni guarda nada sin avisarme.</p></div>
+<div><canvas id="onda" aria-hidden="true"></canvas><p id="dice" aria-live="polite">Te escucho.</p><div id="dile"><button type="button" data-r="agenda">¿Qué me toca hoy?</button><button type="button" data-r="animo">No tengo ganas</button><button type="button" data-r="dormir">Un rato más</button></div><p>Respuestas de ejemplo.</p></div></section>
+<section><h2>Más cosas que hice</h2><ul class="hechos"><li><b>LlamaSabIA</b><div><p>Una aplicación de escritorio para aprender con inteligencia artificial en lugares sin internet. Trae cursos, pruebas y un asistente que corre en la propia computadora, incluso desde un USB. Participé como parte del equipo.</p></div></li><li><b>Trascendencia</b><div><p>Una plataforma para que las familias encuentren cuidadores de adultos mayores. Está en etapa de investigación, con un prototipo que usa datos de prueba.</p></div></li><li><b>Enerpazo</b><div><p>Una baldosa que produce electricidad cuando alguien la pisa, con sensores piezoeléctricos. La idea es aprovechar el paso de la gente en lugares concurridos.</p></div></li><li><b>Frenado regenerativo</b><div><p>Un experimento con Arduino para medir cuánta energía se recupera al frenar un motor. Fue mi monografía de Física.</p></div></li><li><b>Ninakuru</b><div><p>Mi taller de páginas web. El nombre significa luciérnaga en quechua. <a href="https://ninakuru.github.io/">Entrar a Ninakuru</a></p></div></li><li><b>Forever Gym</b><div><p>La página de un gimnasio de La Oroya, con una cuenta donde cada socio ve su rutina. <a href="https://forevergymoroya.com">Visitar forevergymoroya.com</a></p></div></li><li><b>Cuentas de casa</b><div><p>Una app de gastos familiares que funciona sin internet. <a href="https://github.com/ariwdev09/cuentas-casa">Ver el código</a></p></div></li></ul></section>
+<section class="verde"><h2>Cómo construyo</h2><p>Programo con ayuda de inteligencia artificial, sobre todo de Claude. Yo decido qué se hace, lo pruebo y respondo por el resultado. También quiero saber hacerlo sin ella, para entender lo que firmo.</p></section></main>
+<footer><p>Ariel Miguel Aldo Baldeón Macassi</p><a href="https://www.linkedin.com/in/ariel-baldeon-macassi/" rel="me">LinkedIn</a><a href="https://github.com/ariwdev09" rel="me">GitHub</a></footer>
+</body>
+</html>
