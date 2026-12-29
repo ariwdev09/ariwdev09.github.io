@@ -1,7 +1,7 @@
 // Escenas que se pueden tocar. Cada página usa la suya y cada una dibuja solo mientras se ve.
-const $ = s => document.querySelector(s), QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-function escena(id, pinta, mide = () => {}) {
+export const $ = s => document.querySelector(s), QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export function escena(id, pinta, mide = () => {}) {
   const c = $(id); if (!c) return; const x = c.getContext('2d'); let w = 0, h = 0, ve = false, ini = 0, id_ = 0; const p = { x: -1, y: -1, on: false };
   const cuadro = t => { if (!ini) ini = t; x.setTransform(e, 0, 0, e, 0, 0); pinta(x, w, h, QUIETO ? 60 : (t - ini) / 1000, p); if (ve && !QUIETO) id_ = requestAnimationFrame(cuadro); }; let e = 1;
   const una = () => { cancelAnimationFrame(id_); id_ = requestAnimationFrame(cuadro); };

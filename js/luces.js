@@ -56,13 +56,11 @@ const cab = document.querySelector('.cabeza canvas');
 if (cab) { const M = motor(cab); if (M) { let ini = 0, giro = 0; const zona = cab.parentElement, lugar = g => M.w > 860 ? [M.w * .27, 0, Math.min(M.w * .2, M.h * .43), g] : [0, M.h * .5 - M.w * .44, M.w * .36, g];
   const otra = corre(cab, t => { if (!M.figs[1]) return; ini ||= t; const meneo = M.P[0] < 9000 ? M.P[0] / M.w * .8 : 0; giro += (Math.sin(t * .5) * .35 + meneo - giro) * .05; M.pinta(0, 1, QUIETO ? 1 : lim((t - ini) / 2.1), [0, 0, 1, 0], lugar(QUIETO ? 0 : giro), QUIETO ? 1 : t); }); dedo(M, zona);
   new ResizeObserver(() => { M.mide(); M.pon(0, polvo(M.w, M.h)); otra(); }).observe(cab); trae(cab.dataset.fig).then(f => { M.pon(1, f); otra(); }).catch(() => {}); } }
-// Lo que me gusta: un solo grupo de luces que cambia de figura al elegir un tema
+// Pasatiempos: cada botón abre lo suyo. Los que tienen figura la forman con el mismo grupo de luces
 const gus = document.querySelector('.gustos');
-if (gus) { const c = gus.querySelector('canvas'), M = motor(c), bs = [...gus.querySelectorAll('button')], ts = [...gus.querySelectorAll('.dicho')]; let de = 0, a = 0, ini = -9, giro = 0, tocado = false, reloj = 0;
-  const elige = i => { if (i === a && bs[i].getAttribute('aria-pressed') === 'true') return; de = a; a = i; ini = performance.now() / 1000; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ts.forEach((t, k) => t.classList.toggle('ve', k === i)); otra(); };
-  let otra = () => {}; gus.classList.add('vivo');
-  if (M) { otra = corre(c, t => { if (!M.figs[a]) return; const m = QUIETO ? 1 : lim((t - ini) / 1.5), g = M.P[0] < 9000 ? M.P[0] / M.w * .9 : 0; giro += ((QUIETO ? 0 : Math.sin(t * .6) * .4) + g - giro) * .05; const l = [0, 0, Math.min(M.w, M.h) * .43, giro]; M.pinta(M.figs[de] ? de : a, a, m, l, l, QUIETO ? 1 : t); }); dedo(M, c); new ResizeObserver(() => { M.mide(); otra(); }).observe(c); bs.forEach((b, i) => trae(b.dataset.fig).then(f => { M.pon(i, f); otra(); }).catch(() => {})); } else c.hidden = true;
-  bs.forEach((b, i) => b.addEventListener('click', () => { tocado = true; elige(i); })); elige(0);
-  if (!QUIETO) new IntersectionObserver(l => { clearInterval(reloj); if (l.at(-1).isIntersecting) reloj = setInterval(() => { if (!tocado) elige((a + 1) % bs.length); }, 5200); }, { threshold: .4 }).observe(gus); }
+if (gus) { const c = gus.querySelector('#figura'), bs = [...gus.querySelectorAll('.elige button')], ps = bs.map(b => document.getElementById(b.dataset.panel)); let M = null, de = 0, a = 0, ini = -9, giro = 0, otra = () => {};
+  const elige = i => { const f = bs[i].dataset.fig; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ps.forEach((p, k) => { p.hidden = k !== i; }); c.hidden = !f; gus.classList.toggle('luz', !!f); if (!f) return; prende(); de = M?.figs[a] ? a : i; a = i; ini = performance.now() / 1000; M?.mide(); otra(); };
+  const prende = () => { if (M !== null) return; M = motor(c) || false; if (!M) return; otra = corre(c, t => { if (!M.figs[a]) return; const m = QUIETO ? 1 : lim((t - ini) / 1.5), g = M.P[0] < 9000 ? M.P[0] / M.w * .9 : 0; giro += ((QUIETO ? 0 : Math.sin(t * .6) * .4) + g - giro) * .05; const l = [0, 0, Math.min(M.w, M.h) * .43, giro]; M.pinta(M.figs[de] ? de : a, a, m, l, l, QUIETO ? 1 : t); }); dedo(M, c); new ResizeObserver(() => { M.mide(); otra(); }).observe(c); bs.forEach((b, i) => b.dataset.fig && trae(b.dataset.fig).then(f => { M.pon(i, f); otra(); }).catch(() => {})); };
+  bs.forEach((b, i) => b.addEventListener('click', () => elige(i))); elige(0); }
 // En celular el menú se abre con un botón
 const abre = document.querySelector('.abre'); abre?.addEventListener('click', () => abre.setAttribute('aria-expanded', abre.getAttribute('aria-expanded') !== 'true'));
