@@ -155,7 +155,7 @@ ESTUDIOS = cabeza('Estudios', 'De La Oroya al COAR Lima.', 'onda') + f'''
 ('Bachillerato Internacional<br>2025 a 2026', '<p>Cursé el Programa del Diploma, con Matemática: Análisis y Enfoques en nivel superior, Física, Historia, Sociedad Digital y Teoría del Conocimiento.</p>'),
 ('José Gálvez Barrenechea', '<p>El colegio de la provincia de Yauli, en Junín, con el que fui a mis primeras olimpiadas nacionales.</p>'),
 ('C/C++ para ESP32<br>2025', '<p>Curso de programación de microcontroladores, en LatinCode.</p>'),
-('CS50P', '<p>Curso de Python de la Universidad de Harvard. En curso.</p>')])}</section>
+('CS50P, Universidad de Harvard', '<p>Programación en Python: funciones, archivos, pruebas y clases. Termino en enero de 2027, con proyecto final.</p>')])}</section>
 <section><h2>De La Oroya a hoy</h2>{hechos([
 ('2023', '<p>Medalla de plata en la XIX ONEM, etapa nacional, y en la etapa regional de Junín del I CONEMATE.</p>'),
 ('2024', '<p>Entro al COAR Lima. Participo en la semifinal del 38.º Campeonato Internacional de Juegos Matemáticos y Lógicos.</p>'),
