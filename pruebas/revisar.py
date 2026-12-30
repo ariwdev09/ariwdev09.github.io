@@ -39,7 +39,7 @@ with sync_playwright() as p:
         if PARTE == 'jugar':
             foto = lambda q, k: SAL and (g.wait_for_timeout(700), g.locator(q).screenshot(path=SAL / f'{nombre}-{k}.png'))
             g.goto(f'{B}/pasatiempos/'); pon = lambda b: (g.locator('.gustos .elige button', has_text=b).click(), g.wait_for_timeout(200)); assert g.locator('.escenario article:visible').count() == 1; g.locator('#salta').click(); foto('.gustos', 'correr')
-            pon('Ajedrez'); sol = g.evaluate("""async()=>{const m=await import('/js/juegos.js?v=11');return m.PROBLEMAS.map(([f])=>{const t=f.split('/').flatMap(r=>[...r].flatMap(c=>+c?Array(+c).fill(''):[c])),s=[];t.forEach((p,i)=>{if(p&&p===p.toUpperCase())for(const j of m.legales(t,i)){const n=[...t];n[j]=p;n[i]='';if(m.mate(n))s.push([i,j])}});return s})}"""); assert [len(x) for x in sol] == [1, 1, 1], sol
+            pon('Ajedrez'); sol = g.evaluate("""async()=>{const m=await import('/js/juegos.js?v=12');return m.PROBLEMAS.map(([f])=>{const t=f.split('/').flatMap(r=>[...r].flatMap(c=>+c?Array(+c).fill(''):[c])),s=[];t.forEach((p,i)=>{if(p&&p===p.toUpperCase())for(const j of m.legales(t,i)){const n=[...t];n[j]=p;n[i]='';if(m.mate(n))s.push([i,j])}});return s})}"""); assert [len(x) for x in sol] == [1, 1, 1], sol
             cas = g.locator('#tablero button'); cas.nth(62).click(); cas.nth(61).click(); assert 'se salva' in g.locator('#dice').text_content(); foto('.gustos', 'ajedrez')
             for (a_, b_), in sol: cas.nth(a_).click(); cas.nth(b_).click(); assert 'Jaque mate' in g.locator('#dice').text_content(); g.locator('#sigue').click()
             pon('Programar'); g.locator('#giro').fill('144'); assert g.locator('#c-giro').text_content() == '144'; foto('.gustos', 'programar')

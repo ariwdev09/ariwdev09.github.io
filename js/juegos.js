@@ -1,5 +1,5 @@
 // Lo que se toca en Nadir, Pasatiempos e Ideas
-import { $, lim, QUIETO, escena } from './escenas.js?v=11';
+import { $, lim, QUIETO, escena } from './escenas.js?v=12';
 const todos = (s, d = document) => [...d.querySelectorAll(s)];
 
 // Fichas: un grupo de botones y un panel por cada uno. Solo se ve el elegido

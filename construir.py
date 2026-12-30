@@ -10,6 +10,7 @@ MINEDU = 'https://www.minedu.gob.pe/onem/pdf/2023/resultados-actual-onem-2023.pd
 SAMSUNG = 'https://news.samsung.com/pe/solve-for-tomorrow-2026-conoce-a-los-cinco-equipos-finalistas-que-convierten-desafios-de-sus-comunidades-en-soluciones-con-proposito'
 ANDINA = 'https://andina.pe/agencia/noticia-conoce-a-los-cinco-equipos-escolares-finalistas-concurso-innovacion-tecnologica-1097643.aspx'
 DREJ = 'https://www.gob.pe/institucion/regionjunin-dre/noticias/870378-15-estudiantes-de-junin-clasifican-a-la-xix-olimpiada-nacional-escolar-de-matematica-onem-2023'
+UNI = 'https://uniolimpiadas.uni.edu.pe/resultados-fase'
 CONEMATE = 'https://grupo-mate.com/i-conemate-2-junin-2s/'
 FOTO = URL + 'img/ariel-miguel-aldo-baldeon-macassi.webp'
 MENU = [('proyectos', 'Proyectos'), ('logros', 'Logros'), ('estudios', 'Estudios'), ('pasatiempos', 'Pasatiempos'), ('ideas', 'Ideas'), ('contacto', 'Contacto')]
@@ -22,7 +23,7 @@ def puedes(filas): return '<nav class="puedes" aria-label="Lo que puedes tocar e
 def a(url, texto): return f'<a href="{url}">{texto}</a>'
 def hechos(filas): return '<ul class="hechos">' + ''.join(f'<li><b>{b}</b><div>{t}</div></li>' for b, t in filas) + '</ul>'
 def cabeza(t, p, fig, antes=''): return f'<section class="cabeza"><canvas data-fig="{fig}" aria-hidden="true"></canvas><div>{antes}<h1>{t}</h1><p>{p}</p></div></section>'
-def img(n, alt, w, h, extra=''): return f'<img src="/img/proyectos/{n}.webp?v=11" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"{extra}>'
+def img(n, alt, w, h, extra=''): return f'<img src="/img/proyectos/{n}.webp?v=12" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"{extra}>'
 def logo(n, alt, w, h, clase=''): return f'<span class="logo {clase}"><img src="/img/logos/{n}" width="{w}" height="{h}" alt="{alt}" loading="lazy"></span>'
 ONEM = logo('onem.svg', 'Logo de la ONEM', 160, 160); SAMS = logo('samsung.webp', 'Logo de Samsung', 700, 107); MATE = logo('grupomate.webp', 'Logo de Grupo Mate', 170, 162); COAR = logo('coar.webp', 'Escudo de la red COAR', 360, 360, 'redondo')
 def fichas(filas, clase=''): return f'<ul class="fichas {clase}">' + ''.join(f'<li>{l}<div><h3>{t}</h3>{x}</div></li>' for l, t, x in filas) + '</ul>'
@@ -68,17 +69,17 @@ INICIO = f'''<section class="viaje"><div class="tarima"><canvas id="cerros" aria
 <p>Soy {NOMBRE}, estudiante peruano nacido en La Oroya, Junín. Casi todos me dicen Ariel Baldeón.</p>
 <p>Empecé por la matemática y en el COAR Lima llegué a la robótica. Ahí cursé el Programa del Diploma del Bachillerato Internacional.</p>
 <p>Ahora programo en Python, C++ y JavaScript, y quiero especializarme en inteligencia artificial. Me interesa la que ayuda a una persona a pensar mejor en lugar de pensar por ella.</p>
-<p class="enlaces">{a(LINKEDIN, 'LinkedIn')}{a(GITHUB, 'GitHub')}</p></div></section>
+<p class="enlaces">{a('/sobre-mi/', 'Conóceme mejor')}{a(LINKEDIN, 'LinkedIn')}{a(GITHUB, 'GitHub')}</p></div></section>
 <section><h2>¿Qué quieres ver?</h2><ul class="indice">{''.join(f'<li><a href="{u}"><b>{t}</b><span>{x}</span></a></li>' for u, t, x in INDICE)}</ul></section>'''
 
 LOGROS = cabeza('Logros', 'Cada resultado con su fuente.', 'medalla') + f'''
 <section class="blanco">{fichas([
 (ONEM, 'Medalla de plata nacional en la ONEM 2023', f'<p>Segundo orden de mérito en la etapa nacional de la Olimpiada Nacional Escolar de Matemática, nivel 1, categoría Alfa. Representé a Junín con el colegio José Gálvez Barrenechea.</p><p>{a(MINEDU, "Resultados oficiales del Ministerio de Educación (PDF)")}<br>{a(DREJ, "Clasificados de Junín, nota de la Dirección Regional de Educación")}</p>'),
-(SAMS, 'Finalista de Solve for Tomorrow 2026', f'<p>ParaBot fue uno de los cinco proyectos finalistas del Perú. Lo hicimos en equipo, en el COAR Lima.</p><p>{a(SAMSUNG, "Anuncio de Samsung Perú")}<br>{a(ANDINA, "Nota de la agencia Andina")}<br>{a("https://www.solvefortomorrowperu.com/", "Proyectos finalistas en la web del concurso")}</p>'),
+(SAMS, 'Finalista de Solve for Tomorrow 2026', f'<p>ParaBot fue uno de los cinco proyectos finalistas del Perú, entre 2.186 que se presentaron. Lo hicimos en equipo, en el COAR Lima.</p><p>{a("/proyectos/parabot/", "Ver ParaBot")}<br>{a(SAMSUNG, "Anuncio de Samsung Perú")}<br>{a(ANDINA, "Nota de la agencia Andina")}<br>{a("https://www.solvefortomorrowperu.com/", "Proyectos finalistas en la web del concurso")}</p>'),
+('<span class="logo siglas">UNI</span>', 'Finalista de la Olimpiada de Matemática de la UNI 2026', f'<p>Mérito 2 de la sede Lima en la segunda fase, entre estudiantes de quinto de colegios públicos. Con eso clasifiqué a la gran final nacional.</p><p>{a("/logros/olimpiada-uni-2026/", "Ver cómo fue")}<br>{a(UNI, "Consulta oficial de resultados de la UNI")}</p>'),
 (MATE, 'Medalla de plata regional en el CONEMATE 2023', f'<p>Segundo puesto de la sede Junín en segundo de secundaria, y clasificado a la etapa nacional.</p><p>{a(CONEMATE, "Resultados de la sede Junín")}</p>'),
 (MATE, 'Semifinales del Campeonato de Juegos Matemáticos y Lógicos, 2024 y 2025', '<p>Participé en la edición 38 por Junín y en la 39 por Lima Metropolitana.</p><p>' + a('https://grupo-mate.com/38-campeonato-2-sede5-c2/', 'Lista de la edición 38') + '<br>' + a('https://grupo-mate.com/39-campeonato-2-sede8-c2/', 'Lista de la edición 39') + '</p>')])}</section>
 <section><div class="intro"><h2>Aún sin enlace público</h2></div>{hechos([
-('Olimpiada de la UNI<br>2026', '<p>Segundo puesto de Lima Metropolitana.</p>'),
 ('Presentación ante la presidenta<br>2026', '<p>Mostramos nuestro trabajo de robótica junto al ministro de Educación y la viceministra. Salió en televisión.</p>'),
 ('Club de Matemática del COAR Lima', '<p>Fui delegado y di mentoría en el COAR Math Project.</p>'),
 ('Canguro Matemático', '<p>Participaciones destacadas.</p>')])}</section>
@@ -87,7 +88,28 @@ LOGROS = cabeza('Logros', 'Cada resultado con su fuente.', 'medalla') + f'''
 FOTOS = cabeza('Fotos', 'La final de Samsung, la presentación ante la presidenta y la final de la UNI.', 'medalla', volver('/logros/', 'Logros')) + f'''
 <section class="noche"><div class="intro"><h2>La final de Samsung</h2><p>Presentamos ParaBot en el escenario y volvimos con medalla. Aquí llevo la tablet con la que se maneja el robot.</p></div><div class="par-fotos"><img src="/img/samsung-escenario.webp" width="1090" height="960" loading="lazy" alt="Ariel Baldeón Macassi en el escenario de Solve for Tomorrow, con una tablet, junto a ParaBot y su equipo"><img src="/img/samsung-medallas.webp" width="1300" height="1065" loading="lazy" alt="Ariel Baldeón Macassi con su medalla en la premiación de Samsung Solve for Tomorrow 2026"></div><p class="pie">Difuminé a las demás personas para cuidar su privacidad.</p></section>
 <section class="dos blanco ancho-foto"><div><h2>Ante la presidenta</h2><p>En 2026 presentamos nuestro trabajo de robótica ante la presidenta de la República, el ministro de Educación y la viceministra. Salió dos veces en televisión.</p></div><figure><img src="/img/presentacion-robotica.webp" width="1400" height="640" loading="lazy" alt="Ariel Baldeón Macassi con guardapolvo, segundo desde la derecha, en la presentación de robótica con ParaBot sobre la mesa"><figcaption>Soy el segundo desde la derecha. Foto: Ministerio de Educación, con los demás rostros difuminados.</figcaption></figure></section>
-<section class="noche dos inversa"><div><h2>La final de la UNI</h2><p>En 2026 llegué a la gran final de la UNI-Olimpiada Matemática, por los 150 años de la Universidad Nacional de Ingeniería.</p><p>Quedé en el segundo puesto de Lima Metropolitana. Todavía no hay un enlace público con los resultados.</p></div><img class="foto" src="/img/ariel-baldeon-final-uni.webp" width="794" height="735" loading="lazy" alt="Ariel Baldeón Macassi junto al cartel de la gran final de la UNI-Olimpiada Matemática"></section>'''
+<section class="noche dos inversa"><div><h2>La final de la UNI</h2><p>En 2026 llegué a la gran final de la UNI-Olimpiada Matemática, por los 150 años de la Universidad Nacional de Ingeniería.</p><p class="enlaces">{a("/logros/olimpiada-uni-2026/", "Ver cómo llegué")}</p></div><img class="foto" src="/img/ariel-baldeon-final-uni.webp" width="794" height="735" loading="lazy" alt="Ariel Baldeón Macassi junto al cartel de la gran final de la UNI-Olimpiada Matemática"></section>'''
+
+UNI_2026 = cabeza('Olimpiada de la UNI 2026', 'Así llegué a la gran final nacional de matemática.', 'onda', volver('/logros/', 'Logros')) + f'''
+<section class="noche dos inversa"><div><h2>La gran final</h2><p>La Universidad Nacional de Ingeniería organizó la UNI-Olimpiada Matemática por sus 150 años, para escolares de cuarto y quinto de secundaria y para universitarios.</p><p>Competí en quinto por el COAR Lima. Pasé las dos primeras fases y llegué a la final, el 28 de junio de 2026.</p></div><img class="foto" src="/img/ariel-baldeon-final-uni.webp" width="794" height="735" loading="lazy" alt="Ariel Baldeón Macassi junto al cartel de la gran final de la UNI-Olimpiada Matemática"></section>
+<section class="blanco"><div class="intro"><h2>Lo que publicó la UNI</h2><p>Resultados de la segunda fase, rendida el 31 de mayo de 2026.</p></div>{hechos([
+('Mérito', '<p>2</p>'), ('Sede', '<p>Lima</p>'), ('Grado', '<p>Quinto de secundaria</p>'), ('Gestión', '<p>Colegio público</p>'), ('Observación', '<p>Clasificado a la tercera fase</p>')])}
+<p class="tras">Para comprobarlo, abre la {a(UNI, "consulta de resultados de la UNI")} y busca «Baldeon Macassi».</p></section>
+{sigue('/logros/', 'Ver todos mis logros')}'''
+
+SOBRE = cabeza('Sobre mí', 'Lo que suelen preguntarme, en corto.', 'foco') + f'''
+<section class="dos blanco"><div>{hechos([
+('¿Quién soy?', f'<p>{NOMBRE}. Nací en La Oroya, Junín, y egresé del COAR Lima. Casi todos me dicen Ariel Baldeón.</p>'),
+('¿Qué he logrado?', f'<p>Medalla de plata nacional en la ONEM 2023, {a("/proyectos/parabot/", "finalista de Samsung Solve for Tomorrow 2026")} con mi equipo y {a("/logros/olimpiada-uni-2026/", "finalista de la olimpiada de la UNI 2026")}.</p>'),
+('¿Qué construyo?', f'<p>{a("/proyectos/parabot/", "ParaBot")}, un robot para deporte adaptado. {a("/proyectos/nadir/", "Nadir")}, mi asistente de voz. Trascendencia, una plataforma de cuidadores. Y páginas web en {a(NINAKURU, "Ninakuru")}.</p>'),
+('¿Qué investigué?', f'<p>Cuánta energía devuelve un motor al frenar, con {a("/proyectos/frenado-regenerativo/", "treinta frenados medidos")}. También cómo la inteligencia artificial cambia el trabajo de quien programa. {a("/trabajos/", "Están completos en PDF")}.</p>')])}</div>
+<div class="marco-foto"><img class="foto" src="/img/ariel-baldeon-laboratorio.webp" width="840" height="1052" loading="lazy" alt="Ariel Baldeón Macassi con guardapolvo junto a su circuito, el multímetro y el osciloscopio"></div></section>
+<section>{hechos([
+('¿Con qué trabajo?', '<p>Python, C++ y JavaScript. Para lo que se mueve, Arduino y ESP32.</p>'),
+('¿Qué hago con otros?', '<p>Fui delegado del Club de Matemática del COAR Lima y di mentoría en el COAR Math Project.</p>'),
+('¿Qué me gusta?', f'<p>Correr, el ajedrez, bailar y leer. {a("/pasatiempos/", "Pruébalos")}.</p>'),
+('¿Qué busco?', f'<p>Especializarme en inteligencia artificial y aportar a una ética global para usarla en educación. {a("/ideas/", "Lo que pienso")}.</p>')])}</section>
+{sigue('/contacto/', 'Escribirme')}'''
 
 PROYECTOS = cabeza('Proyectos', 'Todos se pueden probar. Elige uno y tócalo.', 'robot') + f'''
 <section class="blanco"><ul class="piezas">
@@ -112,7 +134,7 @@ PARABOT = cabeza('ParaBot', 'Un robot para que deportistas con discapacidad entr
 <figure class="escena" id="guia">{prueba('Pasa el dedo por la pista')}<canvas id="pista" aria-hidden="true"></canvas><figcaption>El robot sigue la línea y el corredor sigue al robot. Mueve el dedo o el cursor para doblar la pista.</figcaption></figure></section>
 <section class="dos inversa"><div class="equipo">{img('parabot-app', 'App de ParaBot en la computadora, con dos joysticks', 1100, 688, ' class="pc"')}{img('cel-parabot', 'La misma app en el celular', 420, 909, ' class="cel"')}</div>
 <div><h3>La app que lo maneja</h3><p>Controla el robot por Bluetooth desde el navegador, con joysticks, medición de recorridos y un botón de paro. Puedes abrirla aunque no tengas el robot.</p><p class="enlaces">{a('https://ariwdev09.github.io/parabot-app/', 'Abrir la app')}{a('https://github.com/ariwdev09/parabot-app', 'Ver el código')}</p></div></section>
-<section class="noche foto-sola"><img src="/img/samsung-escenario.webp" width="1090" height="960" loading="lazy" alt="Ariel Baldeón Macassi y su equipo presentan ParaBot en la final de Samsung"><div><h3>En la final nacional</h3><p>Lo presentamos en el escenario de Samsung. Soy quien lleva la tablet.</p><p class="enlaces">{a('/logros/fotos/', 'Ver más fotos')}</p></div></section>
+<section class="noche foto-sola"><img src="/img/samsung-escenario.webp" width="1090" height="960" loading="lazy" alt="Ariel Baldeón Macassi y su equipo presentan ParaBot en la final de Samsung"><div><h3>Finalista de Samsung Solve for Tomorrow 2026</h3><p>ParaBot representó a Lima entre los cinco finalistas del Perú. Ese año se presentaron 2.186 proyectos escolares. En el escenario, soy quien lleva la tablet.</p><p class="enlaces">{a(SAMSUNG, 'Anuncio de Samsung')}{a(ANDINA, 'Nota de Andina')}{a('/logros/fotos/', 'Más fotos')}</p></div></section>
 {sigue('/proyectos/nadir/', 'Siguiente: Nadir')}'''
 
 PANTALLAS = [('parte', 'Mi día', 'Junta mi horario, lo que me falta y mis pendientes. En la mañana me da el parte en voz alta.', 'Pantalla de Nadir con el parte del día y el horario', 425, 500),
@@ -122,7 +144,7 @@ PANTALLAS = [('parte', 'Mi día', 'Junta mi horario, lo que me falta y mis pendi
  ('estudio', 'Estudio', 'Mide mis bloques de estudio, me toma tarjetas de repaso y me da una pista a la vez.', 'Temporizador de estudio de 45 minutos', 600, 719),
  ('plan', 'Semana', 'Reparte mis cursos en la semana. Si un día se me complica, busca dónde mover lo que quedó.', 'Cronograma de siete días', 750, 684),
  ('crecer', 'Diario', 'Me pregunta qué avancé, qué aprendí y qué haré distinto mañana. Lo guarda para que pueda releerlo.', 'Diario de Nadir con preguntas', 563, 388)]
-VENTANA = '<div class="fichero"><div class="elige" role="group" aria-label="Pantallas de Nadir">' + ''.join(f'<button type="button" data-panel="n-{k}">{t}</button>' for k, t, *_ in PANTALLAS) + '</div>' + ''.join(f'<figure class="pantalla" id="n-{k}"><figcaption>{d}</figcaption><picture><source media="(max-width:700px)" srcset="/img/proyectos/nadir-{k}-cel.webp?v=11" width="{w}" height="{h}">{img("nadir-" + k, a_, 1280, 800)}</picture></figure>' for k, t, d, a_, w, h in PANTALLAS) + '</div>'
+VENTANA = '<div class="fichero"><div class="elige" role="group" aria-label="Pantallas de Nadir">' + ''.join(f'<button type="button" data-panel="n-{k}">{t}</button>' for k, t, *_ in PANTALLAS) + '</div>' + ''.join(f'<figure class="pantalla" id="n-{k}"><figcaption>{d}</figcaption><picture><source media="(max-width:700px)" srcset="/img/proyectos/nadir-{k}-cel.webp?v=12" width="{w}" height="{h}">{img("nadir-" + k, a_, 1280, 800)}</picture></figure>' for k, t, d, a_, w, h in PANTALLAS) + '</div>'
 NADIR = cabeza('Nadir', 'Mi asistente de voz. Conoce mi agenda, mi correo y mis metas, y me ayuda a cumplirlas.', 'nadir', DE_VUELTA) + f'''
 {puedes([('#nadir', 'Conversar con él'), ('#pantallas', 'Abrir sus pantallas')])}
 <section class="noche" id="nadir">{prueba('Elige una respuesta y conversa')}<div class="nadir"><div class="esfera"><canvas id="orbe" aria-hidden="true"></canvas><p id="estado">Te escucho</p></div>
@@ -160,7 +182,7 @@ ESTUDIOS = cabeza('Estudios', 'De La Oroya al COAR Lima.', 'onda') + f'''
 ('2023', '<p>Medalla de plata en la XIX ONEM, etapa nacional, y en la etapa regional de Junín del I CONEMATE.</p>'),
 ('2024', '<p>Entro al COAR Lima. Participo en la semifinal del 38.º Campeonato Internacional de Juegos Matemáticos y Lógicos.</p>'),
 ('2025', '<p>Empiezo el Bachillerato Internacional. Compito en la semifinal del 39.º Campeonato con el equipo COAR Golden Team.</p>'),
-('2026', '<p>Segundo puesto de Lima Metropolitana en la olimpiada de la UNI. Llego con ParaBot a la final nacional de Solve for Tomorrow. Construyo Nadir, termino el colegio y abro Ninakuru.</p>')])}</section>
+('2026', '<p>Llego a la gran final de la olimpiada de la UNI. Llego también con ParaBot a la final nacional de Solve for Tomorrow. Construyo Nadir, termino el colegio y abro Ninakuru.</p>')])}</section>
 {sigue('/trabajos/', 'Leer mis trabajos')}'''
 
 ESCRITOS_PAGINA = cabeza('Trabajos', 'Los que escribí en el Bachillerato Internacional, completos y en PDF.', 'libro', volver('/estudios/', 'Estudios')) + f'''
@@ -192,9 +214,11 @@ CONTACTO = cabeza('Contacto', 'Si trabajas en educación, robótica o ética de 
 PAGINAS = {
  '': (f'{NOMBRE}', f'{NOMBRE}, estudiante peruano de La Oroya. Medalla de plata nacional en la ONEM 2023, finalista de Samsung Solve for Tomorrow 2026 con ParaBot y egresado del COAR Lima.', INICIO),
  'logros': (f'Logros de {NOMBRE}', 'Medalla de plata en la ONEM 2023, finalista de Samsung Solve for Tomorrow 2026 y otros resultados de Ariel Baldeón Macassi, con sus fuentes.', LOGROS),
+ 'sobre-mi': ('Quién es Ariel Baldeón Macassi', 'Ariel Miguel Aldo Baldeón Macassi es de La Oroya y egresó del COAR Lima. Finalista de Samsung Solve for Tomorrow 2026 y de la olimpiada de la UNI, y plata en la ONEM 2023.', SOBRE),
+ 'logros/olimpiada-uni-2026': ('Olimpiada de Matemática de la UNI 2026 | Ariel Baldeón Macassi', 'Ariel Baldeón Macassi obtuvo el mérito 2 de la sede Lima, entre estudiantes de quinto de colegios públicos, y llegó a la gran final nacional de la olimpiada de la UNI 2026.', UNI_2026),
  'logros/fotos': ('Fotos de Ariel Baldeón Macassi', 'Ariel Baldeón Macassi en la final de Samsung Solve for Tomorrow, ante la presidenta del Perú y en la olimpiada de la UNI.', FOTOS),
  'proyectos': ('Proyectos de Ariel Baldeón Macassi', 'ParaBot, robot para deporte adaptado; Nadir, asistente de voz; Trascendencia, plataforma de cuidadores, y otros proyectos de Ariel Baldeón Macassi.', PROYECTOS),
- 'proyectos/parabot': ('ParaBot, de Ariel Baldeón Macassi y su equipo', 'ParaBot, robot para deporte adaptado, finalista nacional de Samsung Solve for Tomorrow 2026.', PARABOT),
+ 'proyectos/parabot': ('ParaBot, finalista de Samsung Solve for Tomorrow 2026 | Ariel Baldeón Macassi', 'ParaBot es el robot para deporte adaptado que Ariel Baldeón Macassi hizo con su equipo del COAR Lima. Fue uno de los cinco finalistas de Samsung Solve for Tomorrow 2026 en el Perú.', PARABOT),
  'proyectos/nadir': ('Nadir, asistente de voz de Ariel Baldeón Macassi', 'Conversa con Nadir, el asistente de voz con IA de Ariel Baldeón Macassi que hace pensar antes de responder.', NADIR),
  'proyectos/paginas-web': ('Páginas web de Ariel Baldeón Macassi', 'Páginas web hechas por Ariel Baldeón Macassi en Ninakuru, su taller.', WEB),
  'proyectos/frenado-regenerativo': ('Frenado regenerativo, experimento de Ariel Baldeón Macassi', 'Experimento de Ariel Baldeón Macassi con Arduino: cuánta energía devuelve un motor al frenar.', FRENADO),
@@ -209,7 +233,7 @@ PERSONA = {'@type': 'Person', '@id': URL + '#ariel', 'name': NOMBRE, 'alternateN
  'birthPlace': {'@type': 'Place', 'name': 'La Oroya, Junín, Perú'},
  'description': 'Estudiante peruano interesado en inteligencia artificial, robótica asistiva y matemática.',
  'alumniOf': [{'@type': 'HighSchool', 'name': 'Colegio Mayor Secundario Presidente del Perú - COAR Lima'}, {'@type': 'HighSchool', 'name': 'I.E. José Gálvez Barrenechea'}],
- 'award': ['Medalla de plata, XIX Olimpiada Nacional Escolar de Matemática (ONEM 2023)', 'Finalista nacional, Samsung Solve for Tomorrow 2026 (ParaBot, en equipo)', 'Medalla de plata, etapa regional Junín, I CONEMATE 2023'],
+ 'award': ['Medalla de plata, XIX Olimpiada Nacional Escolar de Matemática (ONEM 2023)', 'Finalista nacional, Samsung Solve for Tomorrow 2026 (ParaBot, en equipo)', 'Finalista nacional, UNI-Olimpiada Matemática 2026', 'Medalla de plata, etapa regional Junín, I CONEMATE 2023'],
  'knowsAbout': ['Inteligencia artificial', 'Ética de la inteligencia artificial', 'Robótica asistiva', 'Matemática', 'Python', 'C++', 'Arduino'],
  'sameAs': [LINKEDIN, GITHUB]}
 VIEJOS = "const v=location.hash.slice(1),n=new URLSearchParams(location.search).get('negocio');if(n||['ejemplos','planes','servicio','tuyo','dorado','rooftop','oxone','sanmiguel','forever'].includes(v))location.replace('https://ninakuru.github.io/'+(n?'?negocio='+encodeURIComponent(n):''));else if(['contacto','pasatiempos'].includes(v))location.replace('/'+v+'/')"
@@ -236,18 +260,18 @@ for ruta, (titulo, desc, cuerpo) in PAGINAS.items():
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{URL}img/portada.jpg?v=11">
+<meta property="og:image" content="{URL}img/portada.jpg?v=12">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/icono.svg?v=11" type="image/svg+xml">
+<link rel="icon" href="/img/icono.svg?v=12" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
-<link rel="stylesheet" href="/estilo.css?v=11">
+<link rel="stylesheet" href="/estilo.css?v=12">
 <script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>
 {'<script>' + {'': VIEJOS, **MUDADO}[ruta] + '</script>' if not ruta or ruta in MUDADO else ''}
-<script type="module" src="/js/luces.js?v=11"></script>
-<script type="module" src="/js/escenas.js?v=11"></script>
-{'<script type="module" src="/js/juegos.js?v=11"></script>' if ruta in ('proyectos/nadir', 'pasatiempos', 'ideas') else ''}
+<script type="module" src="/js/luces.js?v=12"></script>
+<script type="module" src="/js/escenas.js?v=12"></script>
+{'<script type="module" src="/js/juegos.js?v=12"></script>' if ruta in ('proyectos/nadir', 'pasatiempos', 'ideas') else ''}
 </head>
 <body>
 <header class="barra"><a class="marca" href="/">Ariel Baldeón</a><button type="button" class="abre" aria-expanded="false" aria-controls="menu">Menú</button><nav id="menu" aria-label="Secciones">{menu}</nav></header>
